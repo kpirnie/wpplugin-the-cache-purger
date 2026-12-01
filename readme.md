@@ -3,9 +3,8 @@
 [![Last Commit](https://img.shields.io/github/last-commit/kpirnie/wpplugin-the-cache-purger?style=for-the-badge&labelColor=000)](https://github.com/kpirnie/wpplugin-the-cache-purger/commits/main)
 [![GitHub Issues](https://img.shields.io/github/issues/kpirnie/wpplugin-the-cache-purger?style=for-the-badge&logo=github&color=006400&logoColor=white&labelColor=000)](https://github.com/kpirnie/wpplugin-the-cache-purger/issues)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-orange.svg?style=for-the-badge&logo=gnu&logoColor=white&labelColor=000)](LICENSE)
-
 [![PHP](https://img.shields.io/badge/Up%20To-php8.5-777BB4?logo=php&logoColor=white&style=for-the-badge&labelColor=000)](https://php.net)
-[![WordPress](https://img.shields.io/badge/Min.%20WP-6.0-3858e9?logo=wordpress&logoColor=white&style=for-the-badge&labelColor=000)](https://php.net)
+[![WordPress](https://img.shields.io/badge/Min.%20WP-6.9-3858e9?logo=wordpress&logoColor=white&style=for-the-badge&labelColor=000)](https://php.net)
 [![Kevin Pirnie](https://img.shields.io/badge/-KevinPirnie.com-000d2d?style=for-the-badge&labelColor=000&logoColor=white&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIxLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgPGNpcmNsZSBjeD0iMTIiIGN5PSIxMiIgcj0iMTAiLz4KICA8ZWxsaXBzZSBjeD0iMTIiIGN5PSIxMiIgcng9IjQuNSIgcnk9IjEwIi8+CiAgPGxpbmUgeDE9IjIiIHkxPSIxMiIgeDI9IjIyIiB5Mj0iMTIiLz4KICA8bGluZSB4MT0iNC41IiB5MT0iNi41IiB4Mj0iMTkuNSIgeTI9IjYuNSIvPgogIDxsaW5lIHgxPSI0LjUiIHkxPSIxNy41IiB4Mj0iMTkuNSIgeTI9IjE3LjUiLz4KPC9zdmc+Cg==)](https://kevinpirnie.com/)
 
 
@@ -167,8 +166,8 @@ wp the_cache purge
 ## Requirements
 
 - **WordPress**: 5.6 or higher
-- **PHP**: 8.1 or higher (8.4 compatible)
-- **WordPress Version Tested**: Up to 6.9
+- **PHP**: 8.2 or higher (8.5 compatible)
+- **WordPress Version Tested**: Up to 7.2
 
 ## Frequently Asked Questions
 
@@ -200,39 +199,6 @@ The Fastly CDN integration may generate PHP 8 notices about Dynamic Properties. 
 - Cron-based scheduling prevents performance issues during high-traffic periods
 - Logging can be disabled to improve performance if detailed purge tracking isn't needed
 
-## Changelog Highlights
-
-### Version 2.1.36 (Latest)
-- ⬆️ PHP 8.1 minimum requirement
-- 🔄 Updated vendor libraries
-- ➖ Removed CLI clearing functionality
-- 🏗️ Restructured common functionality for better performance
-- ➕ Added Redis prefix/key support
-- 🐛 Fixed Redis database flush issues
-
-### Version 2.1.01
-- ✅ WordPress Core 6.9 compatibility
-- ✅ PHP 8.4 compatibility verified
-- ➕ Added Redis database ID and authentication support
-- 🔄 Updated Fastly CDN and Action Scheduler libraries
-- ⚠️ Added notice for PHP 8.0 and lower versions
-
-### Version 2.0.11
-- ➕ Added SpinUpWP support
-- 🔄 Updated documentation and libraries
-- 🐛 Fixed Action Scheduler background job calls
-
-### Version 1.9.89
-- ➕ Added Fastly CDN purge support
-- 🔄 Replaced WordPress cron with WooCommerce Action Scheduler
-- ➕ Added new hooks: `tcp_cron_cache_purge`, `tcp_cron_log_purge`, `tcp_long_cache_purge`
-
-### Version 1.9.27
-- ➕ Added Flying Press plugin support
-- ➕ New setting for selecting cache types to purge
-
-For complete changelog, see the plugin's WordPress.org page.
-
 ## Hooks & Filters
 
 The plugin provides numerous action hooks for developers:
@@ -261,7 +227,7 @@ The plugin provides numerous action hooks for developers:
 For general support questions, please visit the [WordPress.org plugin support forum](https://wordpress.org/support/plugin/the-cache-purger/).
 
 ### Professional Support  
-For complex configurations or professional assistance, contact the developer at: https://kevp.us/contact
+For complex configurations or professional assistance, contact the developer at: https://kevinpirnie.com/about-kevin-pirnie/lets-talk/
 
 ## Contributing
 
@@ -276,7 +242,7 @@ Help translate the plugin into your language at [WordPress Translate](https://tr
 
 ## License
 
-This plugin is licensed under the GPL v2 or later.
+This plugin is licensed under the MIT license
 
 ---
 

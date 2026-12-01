@@ -1,15 +1,15 @@
 # Copyright (C) 2026 Kevin C Pirnie
-# This file is distributed under the GPLv3.
+# This file is distributed under the MIT.
 msgid ""
 msgstr ""
-"Project-Id-Version: The Cache Purger 2.3.40\n"
+"Project-Id-Version: The Cache Purger 2.3.67\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/the-cache-purger\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-08-13T18:25:45+00:00\n"
+"POT-Creation-Date: 2026-12-01T15:19:08+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: the-cache-purger\n"
@@ -35,20 +35,30 @@ msgstr ""
 msgid "Kevin C Pirnie"
 msgstr ""
 
-#: work/common.php:26
-msgid "<h1>PHP To Low</h1><p>Due to the nature of this plugin, it cannot be run on lower versions of PHP.</p><p>Please contact your hosting provider to upgrade your site to at least version 8.2.</p>"
+#: work/common.php:30
+#: work/common.php:34
+msgid "PHP Too Low"
 msgstr ""
 
-#: work/common.php:27
-msgid "Cannot Activate: PHP To Low"
+#: work/common.php:31
+msgid "Due to the nature of this plugin, it cannot be run on lower versions of PHP."
 msgstr ""
 
-#: work/common.php:39
-msgid "<h1>Cannot Network Activate</h1><p>Due to the nature of this plugin, it cannot be network activated.</p><p>Please go back, and activate inside your subsites.</p>"
+#: work/common.php:32
+msgid "Please contact your hosting provider to upgrade your site to at least version 8.2."
 msgstr ""
 
-#: work/common.php:40
+#: work/common.php:48
+#: work/common.php:52
 msgid "Cannot Network Activate"
+msgstr ""
+
+#: work/common.php:49
+msgid "Due to the nature of this plugin, it cannot be network activated."
+msgstr ""
+
+#: work/common.php:50
+msgid "Please go back, and activate inside your subsites."
 msgstr ""
 
 #: work/doc.php:21
@@ -399,7 +409,7 @@ msgid "Settings"
 msgstr ""
 
 #: work/doc.php:58
-#: work/inc/kp-cache-purge-admin.php:601
+#: work/inc/kp-cache-purge-admin.php:605
 msgid "Log Purge Actions?"
 msgstr ""
 
@@ -458,7 +468,7 @@ msgid "This will attempt to purge all caches for every post update, save, or del
 msgstr ""
 
 #: work/doc.php:81
-#: work/inc/kp-cache-purge-admin.php:637
+#: work/inc/kp-cache-purge-admin.php:641
 msgid "Ignored Posts"
 msgstr ""
 
@@ -475,7 +485,7 @@ msgid "This will attempt to purge all caches for every page update, save, or del
 msgstr ""
 
 #: work/doc.php:95
-#: work/inc/kp-cache-purge-admin.php:662
+#: work/inc/kp-cache-purge-admin.php:666
 msgid "Ignored Pages"
 msgstr ""
 
@@ -638,47 +648,47 @@ msgid "Memcached Servers - Port"
 msgstr ""
 
 #: work/doc.php:243
-#: work/inc/kp-cache-purge-admin.php:486
+#: work/inc/kp-cache-purge-admin.php:490
 msgid "Service API Keys"
 msgstr ""
 
 #: work/doc.php:246
-#: work/inc/kp-cache-purge-admin.php:494
+#: work/inc/kp-cache-purge-admin.php:498
 msgid "Cloudflare Token"
 msgstr ""
 
 #: work/doc.php:249
-#: work/inc/kp-cache-purge-admin.php:495
+#: work/inc/kp-cache-purge-admin.php:499
 msgid "Enter your Cloudflare API Token. If you do not have one, you can create one here: <a href=\"https://dash.cloudflare.com/profile/api-tokens\" target=\"_blank\">https://dash.cloudflare.com/profile/api-tokens</a><br /><strong>NOTE: </strong>This is stored in plain-text."
 msgstr ""
 
 #: work/doc.php:253
-#: work/inc/kp-cache-purge-admin.php:503
+#: work/inc/kp-cache-purge-admin.php:507
 msgid "Cloudflare Zone"
 msgstr ""
 
 #: work/doc.php:256
-#: work/inc/kp-cache-purge-admin.php:504
+#: work/inc/kp-cache-purge-admin.php:508
 msgid "Enter your Cloudflare Zone ID. You can find this by clicking into your websites overview in your account: <a href=\"https://dash.cloudflare.com/\" target=\"_blank\">https://dash.cloudflare.com/</a><br /><strong>NOTE: </strong>This is stored in plain-text."
 msgstr ""
 
 #: work/doc.php:260
-#: work/inc/kp-cache-purge-admin.php:513
+#: work/inc/kp-cache-purge-admin.php:517
 msgid "Sucuri Key"
 msgstr ""
 
 #: work/doc.php:263
-#: work/inc/kp-cache-purge-admin.php:514
+#: work/inc/kp-cache-purge-admin.php:518
 msgid "Enter your Sucuri API Key. If you do not have one, you can find it in your site's Firewall here: <a href=\"https://waf.sucuri.net/\" target=\"_blank\">https://waf.sucuri.net/</a>. Click into your site, then Settings, then API.<br /><strong>NOTE: </strong>This is stored in plain-text."
 msgstr ""
 
 #: work/doc.php:267
-#: work/inc/kp-cache-purge-admin.php:522
+#: work/inc/kp-cache-purge-admin.php:526
 msgid "Sucuri Secret"
 msgstr ""
 
 #: work/doc.php:270
-#: work/inc/kp-cache-purge-admin.php:523
+#: work/inc/kp-cache-purge-admin.php:527
 msgid "Enter your Sucuri API Secret. If you do not have one, you can find it in your site's Firewall here: <a href=\"https://waf.sucuri.net/\" target=\"_blank\">https://waf.sucuri.net/</a>. Click into your site, then Settings, then API.<br /><strong>NOTE: </strong>This is stored in plain-text."
 msgstr ""
 
@@ -723,8 +733,8 @@ msgid "More Hosting References"
 msgstr ""
 
 #: work/inc/kp-cache-purge-admin.php:88
-#: work/inc/kp-cache-purge-admin.php:138
-#: work/inc/kp-cache-purge-admin.php:140
+#: work/inc/kp-cache-purge-admin.php:141
+#: work/inc/kp-cache-purge-admin.php:143
 msgid "Cache Purger"
 msgstr ""
 
@@ -733,377 +743,377 @@ msgid "Save Your Settings"
 msgstr ""
 
 #: work/inc/kp-cache-purge-admin.php:103
-#: work/inc/kp-cache-purge-admin.php:965
+#: work/inc/kp-cache-purge-admin.php:969
 msgid "API/Server Settings"
 msgstr ""
 
 #: work/inc/kp-cache-purge-admin.php:104
-#: work/inc/kp-cache-purge-admin.php:990
+#: work/inc/kp-cache-purge-admin.php:994
 msgid "CRON Settings"
 msgstr ""
 
 #: work/inc/kp-cache-purge-admin.php:107
-#: work/inc/kp-cache-purge-admin.php:1015
+#: work/inc/kp-cache-purge-admin.php:1019
 msgid "Purge Log"
 msgstr ""
 
 #: work/inc/kp-cache-purge-admin.php:109
-#: work/inc/kp-cache-purge-admin.php:1069
+#: work/inc/kp-cache-purge-admin.php:1073
 msgid "Documentation"
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:150
+#: work/inc/kp-cache-purge-admin.php:153
 msgid "Purge the Cache"
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:153
+#: work/inc/kp-cache-purge-admin.php:156
 msgid "Click here to purge all of your caches."
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:163
+#: work/inc/kp-cache-purge-admin.php:167
 msgid "Purge the Log"
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:166
+#: work/inc/kp-cache-purge-admin.php:170
 msgid "View the cache purge log."
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:232
+#: work/inc/kp-cache-purge-admin.php:236
 msgid "Purge the log?"
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:233
+#: work/inc/kp-cache-purge-admin.php:237
 msgid "Do you want to allow scheduled log purges?"
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:241
-#: work/inc/kp-cache-purge-admin.php:268
+#: work/inc/kp-cache-purge-admin.php:245
+#: work/inc/kp-cache-purge-admin.php:272
 msgid "Purge Schedule"
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:242
-#: work/inc/kp-cache-purge-admin.php:269
+#: work/inc/kp-cache-purge-admin.php:246
+#: work/inc/kp-cache-purge-admin.php:273
 msgid "Select a purge schedule to use."
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:259
+#: work/inc/kp-cache-purge-admin.php:263
 msgid "Scheduled your Purges?"
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:260
+#: work/inc/kp-cache-purge-admin.php:264
 msgid "Do you want schedule cache purges?"
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:310
+#: work/inc/kp-cache-purge-admin.php:314
 msgid "Remote Redis server?"
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:311
+#: work/inc/kp-cache-purge-admin.php:315
 msgid "Please only switch this on if you utilize Redis Servers."
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:319
+#: work/inc/kp-cache-purge-admin.php:323
 msgid "Redis Servers"
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:324
-#: work/inc/kp-cache-purge-admin.php:408
-#: work/inc/kp-cache-purge-admin.php:454
+#: work/inc/kp-cache-purge-admin.php:328
+#: work/inc/kp-cache-purge-admin.php:412
+#: work/inc/kp-cache-purge-admin.php:458
 msgid "Add New Server"
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:335
-#: work/inc/kp-cache-purge-admin.php:419
-#: work/inc/kp-cache-purge-admin.php:465
+#: work/inc/kp-cache-purge-admin.php:339
+#: work/inc/kp-cache-purge-admin.php:423
+#: work/inc/kp-cache-purge-admin.php:469
 msgid "Server"
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:338
-#: work/inc/kp-cache-purge-admin.php:422
-#: work/inc/kp-cache-purge-admin.php:468
+#: work/inc/kp-cache-purge-admin.php:342
+#: work/inc/kp-cache-purge-admin.php:426
+#: work/inc/kp-cache-purge-admin.php:472
 msgid "Enter the IP address of the server."
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:344
-#: work/inc/kp-cache-purge-admin.php:428
-#: work/inc/kp-cache-purge-admin.php:474
+#: work/inc/kp-cache-purge-admin.php:348
+#: work/inc/kp-cache-purge-admin.php:432
+#: work/inc/kp-cache-purge-admin.php:478
 msgid "Port"
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:347
-#: work/inc/kp-cache-purge-admin.php:431
-#: work/inc/kp-cache-purge-admin.php:477
+#: work/inc/kp-cache-purge-admin.php:351
+#: work/inc/kp-cache-purge-admin.php:435
+#: work/inc/kp-cache-purge-admin.php:481
 msgid "Enter the Port number of the server."
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:354
+#: work/inc/kp-cache-purge-admin.php:358
 msgid "Username"
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:357
+#: work/inc/kp-cache-purge-admin.php:361
 msgid "Enter your redis username"
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:362
+#: work/inc/kp-cache-purge-admin.php:366
 msgid "Password"
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:365
+#: work/inc/kp-cache-purge-admin.php:369
 msgid "Enter your redis password"
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:372
+#: work/inc/kp-cache-purge-admin.php:376
 msgid "Database ID"
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:375
+#: work/inc/kp-cache-purge-admin.php:379
 msgid "Enter your database ID"
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:381
+#: work/inc/kp-cache-purge-admin.php:385
 msgid "Prefix/Key"
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:384
+#: work/inc/kp-cache-purge-admin.php:388
 msgid "Enter your prefix/key"
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:394
+#: work/inc/kp-cache-purge-admin.php:398
 msgid "Remote Memcache server?"
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:395
+#: work/inc/kp-cache-purge-admin.php:399
 msgid "Please only switch this on if you utilize Memcache Servers."
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:403
+#: work/inc/kp-cache-purge-admin.php:407
 msgid "Memcache Servers"
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:440
+#: work/inc/kp-cache-purge-admin.php:444
 msgid "Remote Memcached server?"
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:441
+#: work/inc/kp-cache-purge-admin.php:445
 msgid "Please only switch this on if you utilize Memcached Servers."
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:449
+#: work/inc/kp-cache-purge-admin.php:453
 msgid "Memcached Servers"
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:487
+#: work/inc/kp-cache-purge-admin.php:491
 msgid "These are all optional, and only necessary if you do not have the service's plugin installed on your site, but their caches are still used.<br /><br />Please consult with your hosting provider or IT Team if you do not know if they are in use."
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:532
+#: work/inc/kp-cache-purge-admin.php:536
 msgid "Fastly Token"
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:533
+#: work/inc/kp-cache-purge-admin.php:537
 msgid "Enter your Fastly CDN Token. If you do not have one, you can find it in your account here: <a href=\"https://manage.fastly.com/account/personal/tokens\" target=\"_blank\">https://manage.fastly.com/account/personal/tokens</a>. You will need to make sure to select a service when you create your token.<br /><strong>NOTE: </strong>This is stored in plain-text."
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:541
+#: work/inc/kp-cache-purge-admin.php:545
 msgid "Fastly Service ID"
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:542
+#: work/inc/kp-cache-purge-admin.php:546
 msgid "Enter your Fastly Service ID. If you do not have one, you can find it in your account here: <a href=\"https://manage.fastly.com/account/tokens\" target=\"_blank\">https://manage.fastly.com/account/tokens</a>. You will need to make sure to select a service when you create your token.<br /><strong>NOTE: </strong>This is stored in plain-text."
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:583
+#: work/inc/kp-cache-purge-admin.php:587
 msgid "Caches To Purge"
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:584
+#: work/inc/kp-cache-purge-admin.php:588
 msgid "Select which caches should be purged?"
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:587
+#: work/inc/kp-cache-purge-admin.php:591
 msgid "Plugin Caches"
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:588
+#: work/inc/kp-cache-purge-admin.php:592
 msgid "Wordpress Caches"
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:589
+#: work/inc/kp-cache-purge-admin.php:593
 msgid "Server Caches"
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:590
+#: work/inc/kp-cache-purge-admin.php:594
 msgid "Memory Caches"
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:591
+#: work/inc/kp-cache-purge-admin.php:595
 msgid "API Caches"
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:602
+#: work/inc/kp-cache-purge-admin.php:606
 msgid "This will attempt to write a log of all purge actions performed.<br />The file location is: <code>"
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:610
+#: work/inc/kp-cache-purge-admin.php:614
 msgid "Purge on settings save?"
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:611
+#: work/inc/kp-cache-purge-admin.php:615
 msgid "This will attempt to purge all configured caches for settings save actions.<br /><strong>NOTE:</strong>You need to hard refresh this page after saving this setting in order for this to take effect."
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:619
+#: work/inc/kp-cache-purge-admin.php:623
 msgid "Purge on Menu Save/Delete?"
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:620
+#: work/inc/kp-cache-purge-admin.php:624
 msgid "This will attempt to purge all configured caches for every menu update, save, or delete."
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:628
+#: work/inc/kp-cache-purge-admin.php:632
 msgid "Purge on Post Save/Delete?"
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:629
+#: work/inc/kp-cache-purge-admin.php:633
 msgid "This will attempt to purge all configured caches for every post update, save, or delete."
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:638
+#: work/inc/kp-cache-purge-admin.php:642
 msgid "select the posts to ignore..."
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:639
+#: work/inc/kp-cache-purge-admin.php:643
 msgid "Posts to ignore from the purger. This will simply ignore the purge action when the selected posts get updated."
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:653
+#: work/inc/kp-cache-purge-admin.php:657
 msgid "Purge on Page Save/Delete?"
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:654
+#: work/inc/kp-cache-purge-admin.php:658
 msgid "This will attempt to purge all configured caches for every page update, save, or delete."
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:663
+#: work/inc/kp-cache-purge-admin.php:667
 msgid "select the pages to ignore..."
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:664
+#: work/inc/kp-cache-purge-admin.php:668
 msgid "Pages to ignore from the purger. This will simply ignore the purge action when the selected pages get updated."
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:678
+#: work/inc/kp-cache-purge-admin.php:682
 msgid "Purge on Custom Post Type Save/Delete?"
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:679
+#: work/inc/kp-cache-purge-admin.php:683
 msgid "This will attempt to purge all configured caches for every custom post type update, save, or delete."
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:687
+#: work/inc/kp-cache-purge-admin.php:691
 msgid "Ignored CPTs"
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:688
+#: work/inc/kp-cache-purge-admin.php:692
 msgid "select the cpts to ignore..."
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:689
+#: work/inc/kp-cache-purge-admin.php:693
 msgid "CPTs to ignore from the purger. This will simply ignore the purge action when the selected CPT get updated."
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:703
+#: work/inc/kp-cache-purge-admin.php:707
 msgid "Purge on Taxonomy/Term Save/Delete?"
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:704
+#: work/inc/kp-cache-purge-admin.php:708
 msgid "This will attempt to purge all configured caches for every taxonomy/term update, save, or delete."
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:712
+#: work/inc/kp-cache-purge-admin.php:716
 msgid "Purge on Category Save/Delete?"
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:713
+#: work/inc/kp-cache-purge-admin.php:717
 msgid "This will attempt to purge all configured caches for every category update, save, or delete."
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:721
+#: work/inc/kp-cache-purge-admin.php:725
 msgid "Purge on Widget Save/Delete?"
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:722
+#: work/inc/kp-cache-purge-admin.php:726
 msgid "This will attempt to purge all configured caches for every widget update, save, or delete."
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:730
+#: work/inc/kp-cache-purge-admin.php:734
 msgid "Purge on Customizer Save?"
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:731
+#: work/inc/kp-cache-purge-admin.php:735
 msgid "This will attempt to purge all configured caches for every customizer update or save."
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:744
+#: work/inc/kp-cache-purge-admin.php:748
 msgid "Purge on Form Save/Delete?"
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:745
+#: work/inc/kp-cache-purge-admin.php:749
 msgid "This will attempt to purge all configured caches for every form update, save, or delete."
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:753
+#: work/inc/kp-cache-purge-admin.php:757
 msgid "Ignored Forms"
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:754
+#: work/inc/kp-cache-purge-admin.php:758
 msgid "select the forms to ignore..."
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:755
+#: work/inc/kp-cache-purge-admin.php:759
 msgid "Forms to ignore from the purger. This will simply ignore the purge action when the selected forms get updated."
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:773
+#: work/inc/kp-cache-purge-admin.php:777
 msgid "Purge on ACF Save/Delete?"
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:774
+#: work/inc/kp-cache-purge-admin.php:778
 msgid "This will attempt to purge all configured caches for every \"advanced custom field\" group update, save, or delete."
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:782
+#: work/inc/kp-cache-purge-admin.php:786
 msgid "Ignored Field Groups"
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:783
+#: work/inc/kp-cache-purge-admin.php:787
 msgid "select the field groupd to ignore..."
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:784
+#: work/inc/kp-cache-purge-admin.php:788
 msgid "Field Groups to ignore from the purger. This will simply ignore the purge action when the selected field groups get updated."
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:881
+#: work/inc/kp-cache-purge-admin.php:885
 msgid "The log is currently empty..."
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:940
+#: work/inc/kp-cache-purge-admin.php:944
 msgid "General Settings"
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:1030
+#: work/inc/kp-cache-purge-admin.php:1034
 msgid "Refresh the Log"
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:1039
+#: work/inc/kp-cache-purge-admin.php:1043
 msgid "Clear the Log"
 msgstr ""
 
-#: work/inc/kp-cache-purge-admin.php:1105
-#: work/inc/kp-cache-purge-admin.php:1148
-#: work/inc/kp-cache-purge-common.php:549
-#: work/inc/kp-cache-purge-common.php:629
+#: work/inc/kp-cache-purge-admin.php:1109
+#: work/inc/kp-cache-purge-admin.php:1152
+#: work/inc/kp-cache-purge-common.php:564
+#: work/inc/kp-cache-purge-common.php:644
 msgid " -- None -- "
 msgstr ""
 

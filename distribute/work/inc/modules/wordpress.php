@@ -161,7 +161,21 @@ if (! trait_exists('WORDPRESS')) {
 
             // delete the transients
             // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- transient rows are being removed; caching the removal is meaningless
-            $wpdb->query("DELETE FROM `$wpdb->options` WHERE `option_name` LIKE '_transient_%'");
+            $wpdb->query(
+                $wpdb->prepare(
+                    "DELETE FROM `{$wpdb->options}` WHERE `option_name` LIKE %s",
+                    $wpdb->esc_like('_transient_') . '%'
+                )
+            );
+
+            // delete the site transients
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- transient rows are being removed; caching the removal is meaningless
+            $wpdb->query(
+                $wpdb->prepare(
+                    "DELETE FROM `{$wpdb->options}` WHERE `option_name` LIKE %s",
+                    $wpdb->esc_like('_site_transient_') . '%'
+                )
+            );
 
             // log the purge
             KPCPC::write_log("\t\tWP Transient Cache");

@@ -67,7 +67,7 @@ if (! trait_exists('PAGESPEED')) {
             $_headers = array_values((array) $_res);
 
             // check that our header return is actually an array & check if our pagespeed headers are in the response headers
-            if (is_array($_headers[0]) && ! in_array($_ps_headers, $_headers[0])) {
+            if (empty($_headers[0]) || ! is_array($_headers[0]) || ! array_intersect($_ps_headers, array_keys($_headers[0]))) {
 
                 // the are not, this means the pagespeed module is not installed on the server, and we can dump out of this method
                 return;
@@ -105,6 +105,8 @@ if (! trait_exists('PAGESPEED')) {
 
                         // set some more arguments
                         $_args['redirection'] = 5; // -L
+                        // the request is made against the origin IP rather than the hostname,
+                        // so the certificate will never match — verification cannot apply here
                         $_args['sslverify'] = false; // -k
                         $_args['headers'] = 'host: ' . $_link['host'];
                     }

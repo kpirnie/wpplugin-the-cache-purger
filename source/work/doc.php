@@ -59,8 +59,8 @@ defined('ABSPATH') || die('No direct script access allowed');
                 <ul>
                     <li><?php esc_html_e('Option(s) Name:', 'the-cache-purger'); ?> <code>should_log</code></li>
                     <li><?php esc_html_e('Do you want to log purge actions?  The log file will be located here:', 'the-cache-purger'); ?> <code><?php
-                                                                                                                                                    esc_html_e(ABSPATH . 'wp-content/purge.log', 'the-cache-purger'); // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText 
-                                                                                                                                                    ?></code></li>
+                                                                                                                                                esc_html_e(ABSPATH . 'wp-content/purge.log', 'the-cache-purger'); // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText 
+                                                                                                                                                ?></code></li>
                 </ul>
             </li>
             <li>
@@ -80,7 +80,7 @@ defined('ABSPATH') || die('No direct script access allowed');
             <li>
                 <strong><?php esc_html_e('Ignored Posts', 'the-cache-purger'); ?></strong>
                 <ul>
-                    <li><?php esc_html_e('Option(s) Name:', 'the-cache-purger'); ?> <code>on_postesc_html_exclude</code></li>
+                    <li><?php esc_html_e('Option(s) Name:', 'the-cache-purger'); ?> <code>on_post_exclude</code></li>
                     <li><?php esc_html_e('Select the posts you wish to ignore from the cache purge actions.', 'the-cache-purger'); ?></li>
                 </ul>
             </li>
@@ -94,7 +94,7 @@ defined('ABSPATH') || die('No direct script access allowed');
             <li>
                 <strong><?php esc_html_e('Ignored Pages', 'the-cache-purger'); ?></strong>
                 <ul>
-                    <li><?php esc_html_e('Option(s) Name:', 'the-cache-purger'); ?> <code>on_pageesc_html_exclude</code></li>
+                    <li><?php esc_html_e('Option(s) Name:', 'the-cache-purger'); ?> <code>on_page_exclude</code></li>
                     <li><?php esc_html_e('Select the pages you wish to ignore from the cache purge actions.', 'the-cache-purger'); ?></li>
                 </ul>
             </li>
@@ -108,7 +108,7 @@ defined('ABSPATH') || die('No direct script access allowed');
             <li>
                 <strong><?php esc_html_e('Ignore CPT', 'the-cache-purger'); ?></strong>
                 <ul>
-                    <li><?php esc_html_e('Option(s) Name:', 'the-cache-purger'); ?> <code>on_cptesc_html_exclude</code></li>
+                    <li><?php esc_html_e('Option(s) Name:', 'the-cache-purger'); ?> <code>on_cpt_exclude</code></li>
                     <li><?php esc_html_e('Select the custom post types you wish to ignore from the cache purge actions.', 'the-cache-purger'); ?></li>
                 </ul>
             </li>
@@ -151,7 +151,7 @@ defined('ABSPATH') || die('No direct script access allowed');
             <li>
                 <strong><?php esc_html_e('Ignore Forms', 'the-cache-purger'); ?></strong>
                 <ul>
-                    <li><?php esc_html_e('Option(s) Name:', 'the-cache-purger'); ?> <code>on_formesc_html_exclude</code></li>
+                    <li><?php esc_html_e('Option(s) Name:', 'the-cache-purger'); ?> <code>on_form_exclude</code></li>
                     <li><?php esc_html_e('Select the forms you wish to ignore from the cache purge actions.', 'the-cache-purger'); ?></li>
                     <li><em><?php esc_html_e('This option is only available if you have GravityForms installed and active on your site.', 'the-cache-purger'); ?></em></li>
                 </ul>
@@ -167,7 +167,7 @@ defined('ABSPATH') || die('No direct script access allowed');
             <li>
                 <strong><?php esc_html_e('Ignore Field Group', 'the-cache-purger'); ?></strong>
                 <ul>
-                    <li><?php esc_html_e('Option(s) Name:', 'the-cache-purger'); ?> <code>on_acfesc_html_exclude</code></li>
+                    <li><?php esc_html_e('Option(s) Name:', 'the-cache-purger'); ?> <code>on_acf_exclude</code></li>
                     <li><?php esc_html_e('Select the field groups you wish to ignore from the cache purge actions.', 'the-cache-purger'); ?></li>
                     <li><em><?php esc_html_e('This option is only available if you have Advanced Custom Fields installed and active on your site.', 'the-cache-purger'); ?></em></li>
                 </ul>

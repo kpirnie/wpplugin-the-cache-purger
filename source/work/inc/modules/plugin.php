@@ -851,7 +851,7 @@ if (! trait_exists('PLUGIN')) {
                 if (file_exists($_et_cache) && is_readable($_et_cache)) {
 
                     // get a list of the files/folders in the cache path
-                    $_files = glob($_et_cache . '*');
+                    $_files = glob($_et_cache . '*') ?: array();
 
                     // loop over them
                     foreach ($_files as $_file) {

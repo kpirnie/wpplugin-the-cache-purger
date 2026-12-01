@@ -100,12 +100,12 @@ if (! class_exists('KP_Cache_Purge_Common')) {
             add_action('admin_notices', function (): void {
 
                 // if the site is under PHP 8.2
-                if (version_compare(PHP_VERSION, '8.2', '<=')) {
+                if (version_compare(PHP_VERSION, '8.2', '<')) {
 
                     // show this notice
 ?>
                     <div class="notice notice-info is-dismissible">
-                        <?php esc_html_e("<h3>PHP Upgrade Notice</h3><p>To maintain optimal security standards, this will be the final version that supports PHP versions lower than 8.2. Your site must be upgraded in order to update the plugin to future versions.</p><p>Please see here for up to date PHP version information: <a href='https://www.php.net/supported-versions.php' target='_blank'>https://www.php.net/supported-versions.php</a></p>", 'the-cache-purger'); ?>
+                        <?php echo wp_kses_post(__("<h3>PHP Upgrade Notice</h3><p>To maintain optimal security standards, this will be the final version that supports PHP versions lower than 8.2. Your site must be upgraded in order to update the plugin to future versions.</p><p>Please see here for up to date PHP version information: <a href='https://www.php.net/supported-versions.php' target='_blank'>https://www.php.net/supported-versions.php</a></p>", 'the-cache-purger')); ?>
                     </div>
                 <?php
 
@@ -116,7 +116,7 @@ if (! class_exists('KP_Cache_Purge_Common')) {
                 ?>
                     <div class="notice notice-success is-dismissible">
                         <?php
-                        _e("<p>The cache purge has initialized.</p><p>The majority is run in the background, so please wait around 2 minutes for it to complete.</p>", 'the-cache-purger'); //phpcs:ignore WordPress.Security.EscapeOutput.UnsafePrintingFunction 
+                        echo wp_kses_post(__("<p>The cache purge has initialized.</p><p>The majority is run in the background, so please wait around 2 minutes for it to complete.</p>", 'the-cache-purger'));
                         ?>
                     </div>
 <?php
@@ -293,6 +293,12 @@ if (! class_exists('KP_Cache_Purge_Common')) {
 
             // check if scheduled purges are allowed
             if (! filter_var(($_opts->cron_schedule_allowed) ?? false, FILTER_VALIDATE_BOOLEAN)) {
+
+                // it's off, so make sure nothing is left scheduled
+                if (as_has_scheduled_action('kpcpc_the_purge')) {
+                    as_unschedule_all_actions('kpcpc_the_purge');
+                }
+
                 return;
             }
 
@@ -342,6 +348,12 @@ if (! class_exists('KP_Cache_Purge_Common')) {
 
             // if either isn't set, bail out
             if (! $_log_enabled || ! $_lp_allowed) {
+
+                // one of them is off, so make sure nothing is left scheduled
+                if (as_has_scheduled_action('kpcpc_the_log_purge')) {
+                    as_unschedule_all_actions('kpcpc_the_log_purge');
+                }
+
                 return;
             }
 
@@ -381,7 +393,7 @@ if (! class_exists('KP_Cache_Purge_Common')) {
         {
 
             // check if we're currently purging
-            if (! filter_var((get_transient('is_doing_cache_purge')) ?? false, FILTER_VALIDATE_BOOLEAN)) {
+            if (! filter_var((get_transient('tcp_is_doing_cache_purge')) ?? false, FILTER_VALIDATE_BOOLEAN)) {
                 return;
             }
 
@@ -422,6 +434,9 @@ if (! class_exists('KP_Cache_Purge_Common')) {
 
             // run the long runner
             $_cp->kp_do_long_purge();
+
+            // the long purge is done, drop the flag so it doesn't reschedule
+            delete_transient('tcp_is_doing_cache_purge');
 
             // clean up
             unset($_cp);
@@ -921,6 +936,14 @@ if (! class_exists('KP_Cache_Purge_Common')) {
          */
         public static function write_error(string $_msg): void
         {
+
+            // get our setting
+            $_should_log = filter_var((KPCPC::get_options()->should_log) ?? false, FILTER_VALIDATE_BOOLEAN);
+
+            // let's make sure we should be logging
+            if (! $_should_log) {
+                return;
+            }
 
             // set a path to hold the exception log
             $_path = self::get_log_path('exceptions');

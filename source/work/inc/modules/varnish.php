@@ -69,7 +69,7 @@ if (! trait_exists('VARNISH')) {
                 $_headers = array_values((array) $_res);
 
                 // now we have headers, safe to check for cloudflare
-                $_is_cf = (isset($_headers[0]['server']) && (strpos($_headers[0]['server'], 'cloudflare') !== false));
+                $_is_cf = (! empty($_headers[0]) && is_array($_headers[0]) && isset($_headers[0]['server']) && (strpos($_headers[0]['server'], 'cloudflare') !== false));
             }
 
             // get the server IP — only needed if cloudflare, but grab it regardless
@@ -85,7 +85,7 @@ if (! trait_exists('VARNISH')) {
             $_args = array(
                 'method' => 'PURGE',
                 'redirection' => 0,
-                'header' => array(
+                'headers' => array(
                     'host' => $_p_hp['host'],
                     'X-Purge-Method' => 'default'
                 ),
@@ -108,6 +108,8 @@ if (! trait_exists('VARNISH')) {
 
                         // set some more arguments
                         $_args['redirection'] = 5; // -L
+                        // the request is made against the origin IP rather than the hostname,
+                        // so the certificate will never match — verification cannot apply here
                         $_args['sslverify'] = false; // -k
 
                     }

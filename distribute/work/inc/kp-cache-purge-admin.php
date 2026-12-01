@@ -110,7 +110,10 @@ if (! class_exists('KP_Cache_Purge_Admin')) {
 
             // bold the tab in the submenu
             add_filter('submenu_file', function ($submenu_file) {
+                // Read-only admin menu highlighting — no state change, no nonce applicable.
+                // phpcs:ignore WordPress.Security.NonceVerification.Recommended
                 $page = sanitize_key($_GET['page'] ?? '');
+                // phpcs:ignore WordPress.Security.NonceVerification.Recommended
                 $tab  = sanitize_key($_GET['tab']  ?? '');
 
                 if ($page === 'kpcp_settings' && $tab !== '') {
@@ -156,7 +159,8 @@ if (! class_exists('KP_Cache_Purge_Admin')) {
                     ));
 
                     // if we are indeed logging, add the child node to purge it
-                    if (filter_var(($this->opts->should_log) ?? false, FILTER_VALIDATE_BOOLEAN)) {
+                    // the log purge handler requires manage_options, so gate the node the same
+                    if (current_user_can('manage_options') && filter_var(($this->opts->should_log) ?? false, FILTER_VALIDATE_BOOLEAN)) {
                         $_admin_bar->add_node(array(
                             'id'     => 'tcpmp-log',
                             'parent' => 'tcpmp',

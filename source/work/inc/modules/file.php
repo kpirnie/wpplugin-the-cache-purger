@@ -52,17 +52,20 @@ if (! trait_exists('FILE')) {
             // hold our built cache path variable
             $_cache_path = '';
 
-            // if the WPCACHE path is set
-            if (defined('WPCACHEHOME')) {
+            // wp super cache sets this global to its cache directory
+            global $cache_path;
+
+            // if the super cache path is set
+            if (! empty($cache_path)) {
 
                 // set the cache path to it
-                $_cache_path = WPCACHEHOME;
+                $_cache_path = $cache_path;
 
                 // otherwise, attempt to build one
             } else {
 
                 // set it
-                $_cache_path = ABSPATH . 'wp-content/cache/';
+                $_cache_path = WP_CONTENT_DIR . '/cache/';
             }
 
             // log it
@@ -116,8 +119,19 @@ if (! trait_exists('FILE')) {
             // make sure the path exists
             if ($wp_filesystem->exists($_path)) {
 
-                // dump it recursively, path and all
-                $wp_filesystem->delete($_path, true);
+                // pull the contents of the path
+                $_list = $wp_filesystem->dirlist($_path);
+
+                // make sure we actually have some
+                if (is_array($_list)) {
+
+                    // loop them and dump each one, leaving the parent directory in place
+                    foreach ($_list as $_item) {
+
+                        // dump it recursively
+                        $wp_filesystem->delete(trailingslashit($_path) . $_item['name'], true);
+                    }
+                }
             }
         }
     }

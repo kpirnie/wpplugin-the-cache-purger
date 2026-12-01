@@ -1,4 +1,5 @@
 <?php
+
 /** 
  * NGINX module
  * 
@@ -8,13 +9,13 @@
  * @author Kevin Pirnie <me@kpirnie.com>
  * @package The Cache Purger
  * 
-*/
+ */
 
 // We don't want to allow direct access to this
-defined( 'ABSPATH' ) || die( 'No direct script access allowed' );
+defined('ABSPATH') || die('No direct script access allowed');
 
 // check if this trait already exists
-if( ! trait_exists( 'NGINX' ) ) {
+if (! trait_exists('NGINX')) {
 
     /**
      * Trait PHP
@@ -25,8 +26,9 @@ if( ! trait_exists( 'NGINX' ) ) {
      * @author Kevin Pirnie <me@kpirnie.com>
      * @package The Cache Purger
      *
-    */
-    trait NGINX {
+     */
+    trait NGINX
+    {
 
         /** 
          * purge_nginx_caches
@@ -41,11 +43,12 @@ if( ! trait_exists( 'NGINX' ) ) {
          * 
          * @return void This method does not return anything
          * 
-        */
-        private function purge_nginx_caches( ) : void {
+         */
+        private function purge_nginx_caches(): void
+        {
 
             // implement hook
-            do_action( 'tcp_pre_nginx_purge' );
+            do_action('tcp_pre_nginx_purge');
 
             // hold the possible cache locations
             $_cache_paths = array(
@@ -58,38 +61,33 @@ if( ! trait_exists( 'NGINX' ) ) {
             );
 
             // loop over these paths
-            foreach( $_cache_paths as $_path ) {
+            foreach ($_cache_paths as $_path) {
 
                 // if it exists
-                if( file_exists( $_path ) ) {
+                if (file_exists($_path)) {
 
                     // log it
-                    KPCPC::write_log( "\tNGINX PURGE" );
-                    
+                    KPCPC::write_log("\tNGINX PURGE");
+
                     // map the glob location of the cached files and delete them
-                    array_map( 'unlink', glob( $_path . "*/*/*" ) );
+                    array_map('unlink', glob($_path . "*/*/*") ?: array());
 
                     // delete the parent
-                    array_map( 'rmdir', glob( $_path . "*/*" ) );
+                    array_map('rmdir', glob($_path . "*/*") ?: array());
 
                     // delete the grandparent
-                    array_map( 'rmdir', glob( $_path . "*" ) );
+                    array_map('rmdir', glob($_path . "*") ?: array());
 
                     // log the path cleared
-                    KPCPC::write_log( "\t\t" . $_path . " Purged" );
+                    KPCPC::write_log("\t\t" . $_path . " Purged");
 
                     // we found it, break the loop
                     break;
-
                 }
-
             }
-            
+
             // implement hook
-            do_action( 'tcp_post_nginx_purge' );
-
+            do_action('tcp_post_nginx_purge');
         }
-
     }
-
 }

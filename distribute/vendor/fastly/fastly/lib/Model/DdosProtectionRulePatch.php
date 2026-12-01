@@ -2,7 +2,7 @@
 /**
  * DdosProtectionRulePatch
  *
- * PHP version 7.3
+ * PHP version 8.0
  *
  * @category Class
  * @package  Fastly
@@ -170,7 +170,7 @@ class DdosProtectionRulePatch implements ModelInterface, ArrayAccess, \JsonSeria
      * @param mixed[] $data Associated array of property values
      *                      initializing the model
      */
-    public function __construct(array $data = null)
+    public function __construct(?array $data = null)
     {
         $this->container['action'] = $data['action'] ?? 'default';
     }
@@ -212,7 +212,7 @@ class DdosProtectionRulePatch implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Sets action
      *
-     * @param string|null $action Action types for a rule. Supported action values are default, block, log, off. The default action value follows the current protection mode of the associated service.
+     * @param string|null $action Action types for a rule. Supported action values are default, block, log, off, client_challenge. The default action value follows the current protection mode of the associated service.
      *
      * @return self
      */

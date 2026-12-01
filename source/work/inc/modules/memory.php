@@ -1,4 +1,5 @@
 <?php
+
 /** 
  * MEMORY module
  * 
@@ -8,13 +9,13 @@
  * @author Kevin Pirnie <me@kpirnie.com>
  * @package The Cache Purger
  * 
-*/
+ */
 
 // We don't want to allow direct access to this
-defined( 'ABSPATH' ) || die( 'No direct script access allowed' );
+defined('ABSPATH') || die('No direct script access allowed');
 
 // check if this trait already exists
-if( ! trait_exists( 'MEMORY' ) ) {
+if (! trait_exists('MEMORY')) {
 
     /**
      * Trait FILE
@@ -25,8 +26,9 @@ if( ! trait_exists( 'MEMORY' ) ) {
      * @author Kevin Pirnie <me@kpirnie.com>
      * @package The Cache Purger
      *
-    */
-    trait MEMORY {
+     */
+    trait MEMORY
+    {
 
         /** 
          * purge_memory_caches
@@ -40,24 +42,24 @@ if( ! trait_exists( 'MEMORY' ) ) {
          * 
          * @return void This method does not return anything
          * 
-        */
-        private function purge_memory_caches( ) : void {
+         */
+        private function purge_memory_caches(): void
+        {
 
             // get our options 
-            $_opt = KPCPC::get_options( );
+            $_opt = KPCPC::get_options();
 
             // log it
-            KPCPC::write_log( "\tMEMORY PURGE");
+            KPCPC::write_log("\tMEMORY PURGE");
 
             // purge redis
-            $this -> purge_redis( $_opt );
+            $this->purge_redis($_opt);
 
             // purge memcached
-            $this -> purge_memcached( $_opt );
-            
-            // purge memcache
-            $this -> purge_memcache( $_opt );
+            $this->purge_memcached($_opt);
 
+            // purge memcache
+            $this->purge_memcache($_opt);
         }
 
         /** 
@@ -74,125 +76,113 @@ if( ! trait_exists( 'MEMORY' ) ) {
          * 
          * @return void This method does not return anything
          * 
-        */
-        protected function purge_redis( object $_opt ) : void {
+         */
+        protected function purge_redis(object $_opt): void
+        {
 
             // redis
-            $_allow_redis = filter_var( ( $_opt -> remote_redis ) ?? false, FILTER_VALIDATE_BOOLEAN );
+            $_allow_redis = filter_var(($_opt->remote_redis) ?? false, FILTER_VALIDATE_BOOLEAN);
 
             // if we are doing the remote redis
-            if( $_allow_redis ) {
+            if ($_allow_redis) {
 
-                if( class_exists( 'Redis' ) ) {
+                if (class_exists('Redis')) {
 
                     // fire up the redis class
-                    $_redis = new Redis( );
+                    $_redis = new Redis();
 
                     // get the configured servers
-                    $_servers = ( $_opt -> remote_redis_servers ) ?? array( );
+                    $_servers = ($_opt->remote_redis_servers) ?? array();
 
                     // make sure we have some
-                    if( ! empty( $_servers ) ) {
+                    if (! empty($_servers)) {
 
                         // loop them
-                        foreach( $_servers as $_server ) {
+                        foreach ($_servers as $_server) {
 
                             // try to trap an exception
                             try {
 
-                                // setup the config
-                                $_cfg = array(
-                                    'host' => $_server['remote_redis_server'], 
-                                    'port' => $_server['remote_redis_port'],
-                                );
-
-                                // if there's a database specified
-                                if( ! empty( $_server['remote_redis_db_id'] ) ) {
-                                    $_cfg['database'] = $_server['remote_redis_db_id'];
-                                }
-
                                 // if there's a prefix/key
                                 $_prefix = null;
-                                if( ! empty( $_server['remote_redis_prefixkey'] ) ) {
+                                if (! empty($_server['remote_redis_prefixkey'])) {
                                     $_prefix = $_server['remote_redis_prefixkey'];
                                 }
 
+                                // connect to the server
+                                $_redis->connect($_server['remote_redis_server'], (int) $_server['remote_redis_port']);
+
                                 // if there's a redis auth username and password
-                                if( ! empty( $_server['remote_redis_auth_user'] ) && ! empty( $_server['remote_redis_auth_pass'] ) ) {
-                                    $_cfg['auth'] = array(
+                                if (! empty($_server['remote_redis_auth_user']) && ! empty($_server['remote_redis_auth_pass'])) {
+                                    $_redis->auth(array(
                                         $_server['remote_redis_auth_user'],
                                         $_server['remote_redis_auth_pass']
-                                    );
+                                    ));
                                 }
-                                
-                                // connect to the database
-                                $_redis -> connect( ...$_cfg );
+
+                                // if there's a database specified, select it
+                                if (! empty($_server['remote_redis_db_id'])) {
+                                    $_redis->select((int) $_server['remote_redis_db_id']);
+                                }
 
                                 // if we have a prefix/key
-                                if( $_prefix ) {
+                                if ($_prefix) {
 
                                     // setup the index
-                                    $_idx = 0;
+                                    $_idx = null;
 
                                     // we have to iterate over all items with this prefix/key
                                     do {
 
                                         // Scan for keys matching the prefix
-                                        $_keys = $_redis -> scan( $_idx, $_prefix . '*', 1000 );
+                                        $_keys = $_redis->scan($_idx, $_prefix . '*', 1000);
 
                                         // make sure we aren't throwing ourselves into an endless loop here
-                                        if ( $_keys === false ) {
+                                        if ($_keys === false) {
 
                                             // No more keys to scan, so break out of the loop
-                                            break; 
+                                            break;
                                         }
-                                        
+
                                         // as long as it's not empty
-                                        if ( ! empty( $_keys ) ) {
-                                            
+                                        if (! empty($_keys)) {
+
                                             // delete the item
-                                            $_redis -> unlink( ...$_keys );
+                                            $_redis->unlink(...$_keys);
                                         }
 
-                                    // while we're greater than 0
-                                    } while ( $_idx !== 0 );
+                                        // while we're greater than 0
+                                    } while ($_idx > 0);
 
-                                // let's only flush the database
-                                } elseif( ! empty( $_server['remote_redis_db_id'] ) ) {
+                                    // let's only flush the database
+                                } elseif (! empty($_server['remote_redis_db_id'])) {
 
                                     // only flush the database
-                                    $_redis -> flushDB( );
+                                    $_redis->flushDB();
 
-                                // we can flush all
+                                    // we can flush all
                                 } else {
 
                                     // now flush
-                                    $_redis -> flushAll( );
-
+                                    $_redis->flushAll();
                                 }
 
                                 // now close the connection
-                                $_redis -> close( );
-
-                            } catch ( Exception $e ) {
+                                $_redis->close();
+                            } catch (Throwable $e) {
                                 // do nothing... php will ignore and continue 
 
                             }
-
                         }
-
                     }
 
                     // clean it up
-                    unset( $_redis );
+                    unset($_redis);
 
                     // log it
-                    KPCPC::write_log( "\t\tRedis Cache" );
-
+                    KPCPC::write_log("\t\tRedis Cache");
                 }
-
             }
-
         }
 
         /** 
@@ -209,50 +199,46 @@ if( ! trait_exists( 'MEMORY' ) ) {
          * 
          * @return void This method does not return anything
          * 
-        */
-        protected function purge_memcache( object $_opt ) : void {
+         */
+        protected function purge_memcache(object $_opt): void
+        {
 
             // memcached
-            $_allow_memcache = filter_var( ( $_opt -> remote_memcache ) ?? false, FILTER_VALIDATE_BOOLEAN );
-            
+            $_allow_memcache = filter_var(($_opt->remote_memcache) ?? false, FILTER_VALIDATE_BOOLEAN);
+
             // if we are doing the remote memcached
-            if( $_allow_memcache ) {
+            if ($_allow_memcache) {
 
                 // make sure the Memcached module is installed for PHP
-                if( class_exists( 'Memcache' ) ) {
+                if (class_exists('Memcache')) {
 
                     // get the configured memcache servers
-                    $_servers = ( $_opt -> remote_memcache_servers ) ?? array( );
+                    $_servers = ($_opt->remote_memcache_servers) ?? array();
 
                     // make sure this exists
-                    if( ! empty( $_servers ) ) {
+                    if (! empty($_servers)) {
 
                         // fire it up
-                        $_mc = new Memcache( );
+                        $_mc = new Memcache();
 
                         // loop them
-                        foreach( $_servers as $_server ) {
+                        foreach ($_servers as $_server) {
 
                             // add the server
-                            $_mc -> addServer( $_server['remote_memcache_server'], $_server['remote_memcache_port'] );
+                            $_mc->addServer($_server['remote_memcache_server'], $_server['remote_memcache_port']);
 
                             // now flush it
-                            $_mc -> flush( );
-
+                            $_mc->flush();
                         }
 
                         // clean it up 
-                        unset( $_mc );
-
+                        unset($_mc);
                     }
 
                     // log it
-                    KPCPC::write_log( "\t\tMemcache Cache" );
-
+                    KPCPC::write_log("\t\tMemcache Cache");
                 }
-
             }
-
         }
 
         /** 
@@ -269,52 +255,46 @@ if( ! trait_exists( 'MEMORY' ) ) {
          * 
          * @return void This method does not return anything
          * 
-        */
-        protected function purge_memcached( object $_opt ) : void {
+         */
+        protected function purge_memcached(object $_opt): void
+        {
 
             // memcached
-            $_allow_memcached = filter_var( ( $_opt -> remote_memcached ) ?? false, FILTER_VALIDATE_BOOLEAN );
-            
+            $_allow_memcached = filter_var(($_opt->remote_memcached) ?? false, FILTER_VALIDATE_BOOLEAN);
+
             // if we are doing the remote memcached
-            if( $_allow_memcached ) {
+            if ($_allow_memcached) {
 
                 // make sure the Memcached module is installed for PHP
-                if( class_exists( 'Memcached' ) ) {
+                if (class_exists('Memcached')) {
 
                     // get the configured memcached servers
-                    $_servers = ( $_opt -> remote_memcached_servers ) ?? array( );
+                    $_servers = ($_opt->remote_memcached_servers) ?? array();
 
                     // make sure this exists
-                    if( ! empty( $_servers ) ) {
+                    if (! empty($_servers)) {
 
                         // fire it up
-                        $_mc = new Memcached( );
+                        $_mc = new Memcached();
 
                         // loop them
-                        foreach( $_servers as $_server ) {
+                        foreach ($_servers as $_server) {
 
                             // add the server
-                            $_mc -> addServer( $_server['remote_memcached_server'], $_server['remote_memcached_port'] );
+                            $_mc->addServer($_server['remote_memcached_server'], $_server['remote_memcached_port']);
 
                             // now flush it
-                            $_mc -> flush( );
-
+                            $_mc->flush();
                         }
 
                         // clean it up 
-                        unset( $_mc );
-
+                        unset($_mc);
                     }
 
                     // log it
-                    KPCPC::write_log( "\t\tMemcached Cache" );
-
+                    KPCPC::write_log("\t\tMemcached Cache");
                 }
-
             }
-
         }
-
     }
-
 }
