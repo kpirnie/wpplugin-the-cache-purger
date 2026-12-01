@@ -7,12 +7,12 @@ defined('ABSPATH') || die('No direct script access allowed');
 Plugin Name:    The Cache Purger
 Plugin URI:     https://kevinpirnie.com
 Description:    Plugin attemps to clear all plugin based and server based caches.
-Version:        2.3.40
+Version:        2.3.67
 Requires PHP:   8.2
 Author:         Kevin C Pirnie
 Text Domain:    the-cache-purger
-License:        GPLv3
-License URI:    https://www.gnu.org/licenses/gpl-3.0.html
+License:        MIT
+License URI:    https://opensource.org/license/mit
 */
 
 // setup the full page to this plugin

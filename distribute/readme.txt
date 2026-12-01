@@ -2,12 +2,12 @@
 Contributors: kevp75
 Donate link: https://paypal.me/kevinpirnie
 Tags: cache, cache purging, purge cache, caching, performance
-Requires at least: 6.2
-Tested up to: 7.1
+Requires at least: 6.9
+Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 2.3.40
-License: GPLv3
-License URI: https://www.gnu.org/licenses/gpl-3.0.html
+Stable tag: 2.3.67
+License: MIT
+License URI: https://opensource.org/license/mit
 
 Automatically purge every server-side cache on your WordPress site — plugins, hosting environments, PHP, memory stores, and CDNs — all from one place.
 
@@ -63,15 +63,15 @@ Configure purges to fire automatically on any combination of the following WordP
 * Advanced Custom Fields field group save / trash *(requires ACF)*
 * WooCommerce settings save *(requires WooCommerce)*
 * Plugin activation / deactivation
-* Core / plugin / theme updates
+* Core / plugin / theme updates and WordPress database upgrades
 * Plugin settings save *(this plugin's own settings page)*
 
 Exclusion lists are available for posts, pages, CPTs, GravityForms forms, and ACF field groups — so you can carve out anything that shouldn't trigger a purge.
 
 = Additional Features =
 
-* **Admin bar button** — Master Cache Purge available on every admin page, one click from anywhere.
-* **Purge log** — Optional logging of every purge action to `wp-content/purge.log`, viewable directly in the settings UI with a one-click clear.
+* **Admin toolbar** — Select **Cache Purger > Purge the Cache** to clear the selected cache groups.
+* **Purge log** — Optional logging of every purge action to a private log file outside the web root, viewable directly in the settings UI with a one-click clear.
 * **Scheduled purges** — WP Cron / Action Scheduler integration with any built-in schedule.
 * **Scheduled log clearing** — Keep your log file tidy on its own schedule.
 * **Export / Import settings** — Move your configuration between sites in seconds.
@@ -83,9 +83,9 @@ Exclusion lists are available for posts, pages, CPTs, GravityForms forms, and AC
    * Alternatively, upload the zip directly via **Plugins > Add New > Upload Plugin**.
    * Or search for "The Cache Purger" in the WordPress Plugin Repository and install from there.
 2. Activate the plugin through the **Plugins** menu in WordPress.
-3. Navigate to **The Cache Purge** in your admin menu to configure settings.
+3. Navigate to **Cache Purger** in your admin menu to configure settings.
 
-**Requirements:** PHP 8.2 or higher. WordPress 6.0 or higher.
+**Requirements:** PHP 8.2 or higher. WordPress 6.2 or higher.
 
 == Frequently Asked Questions ==
 
@@ -99,7 +99,7 @@ On a fresh install, Plugin Caches, WordPress Caches, Server Caches, and Memory C
 
 = How do I set up Cloudflare, Sucuri, or Fastly purging? =
 
-Go to **The Cache Purge > API/Server Settings**, enter your credentials, and make sure "API Caches" is included in your **Caches To Purge** selection on the Settings tab.
+Go to **Cache Purger > API/Server Settings**, enter your credentials, and make sure "API Caches" is included in your **Caches To Purge** selection on the Settings tab.
 
 = How do I configure remote Redis, Memcache, or Memcached servers? =
 
@@ -109,21 +109,21 @@ Also under **API/Server Settings**. Enable the relevant toggle, then add your se
 
 Yes. When you enable purging for posts, pages, or CPTs, an exclusion selector appears below it. Any content selected there will be ignored when saved or updated.
 
-= How do I run a purge from the command line? =
+= How do I run a manual purge? =
 
-```
-wp the_cache purge
-```
-
-Add `--allow-root` if running as root. On a multisite, add `--url=https://yoursite.com` to target a specific subsite.
+Choose **Cache Purger > Purge the Cache** in the admin toolbar. The plugin clears the groups selected under **Caches To Purge**.
 
 = Why can't this plugin be network-activated on a multisite? =
 
 By design. Activating per-subsite gives each site its own independent configuration, which is almost always what you want in a multisite environment.
 
+= How do I purge PageSpeed or Varnish behind Cloudflare? =
+
+Set `TCP_PURGE_ORIGIN_HOST` in `wp-config.php` to a DNS hostname that resolves directly to your origin and has a trusted HTTPS certificate. The server must accept requests for the public site Host header. Without this setting, the plugin skips these server purges when the site responds through Cloudflare.
+
 = Where is the purge log stored? =
 
-At `{ABSPATH}wp-content/uploads/the-cache-purger/*`. Enable logging under **Settings > Log Purge Actions?** and it will be viewable directly in the **The Purge Log** tab. You can clear it manually from that tab, or set it to auto-clear on a schedule under **CRON Action Settings**.
+The plugin stores logs in a private site-specific directory under the system temporary directory by default. Set `TCP_PRIVATE_LOG_DIR` in `wp-config.php` to use an existing writable directory outside the web root for persistent logs. Enable **Log Purge Actions?** on the Settings tab, then open **Purge Log** to view or clear it. To clear it on a schedule, use **CRON Settings**.
 
 == Screenshots ==
 
@@ -134,6 +134,39 @@ At `{ABSPATH}wp-content/uploads/the-cache-purger/*`. Enable logging under **Sett
 5. The Purge Log — Live log viewer with manual clear button
 
 == Changelog ==
+
+= 2.3.67 =
+* Fix: Purge caches after WordPress database upgrades.
+* Security: Display purge logs as escaped text to prevent PHP execution.
+* Security: Move purge logs outside the web root and migrate existing logs to private storage.
+* Security: Limit file purges to the WordPress cache directory and skip symbolic links to prevent deletion of WP Super Cache plugin files.
+* Security: Verify TLS and disable redirects for PageSpeed and Varnish purge requests. Sites behind Cloudflare can configure a direct origin hostname.
+* Update: Correct the Composer support and issue URLs.
+* Update: Adopt the MIT license and add GitHub contribution, security, funding, issue, and pull request templates.
+* Docs: Update both readmes and the in-plugin documentation. Remove instructions for the retired WP-CLI command.
+
+= 2.3.59 =
+* Fix: Stop the file purge from deleting the WP Super Cache plugin directory
+* Fix: redis connect/auth/select and catch throwables in the redis purge
+* Fix: the pagespeed header detection so the purge actually runs
+* Fix: Send the varnish purge Host header using the correct HTTP API key
+* Fix: Guard the nginx cache globs against a false return
+* Fix: Keep the php cache slug list intact across multiple purges in one request
+* Fix: Render the activation and notice markup and correct the PHP version checks
+* Fix: Clean up all options, transients, scheduled actions, and logs on uninstall
+* Fix: Prefix the purge flag transient and clear it once the long purge finishes
+* Fix: Unschedule the recurring purges when their settings are turned off
+* Fix: Respect the logging setting when writing the exceptions log
+* Fix: Gate the admin bar log purge node to manage_options
+* Fix: Correct the mangled exclude option names in the documentation
+* Fix: Prepare the transient purge query
+* Fix: Purge site transients alongside the standard ones
+* Fix: Silence the nonce sniff on the read-only submenu highlighting
+* Fix: Document why ssl verification is disabled on origin IP purges
+* Fix: Tighten header guards, redis scan iterator, and opcache invalidation
+* Fix: Guard the divi cache glob against a false return
+* Fix: Catch throwables from the fastly purge
+* Update: Fastly module
 
 = 2.3.40 =
 * Fix version tested bump back to 7.1

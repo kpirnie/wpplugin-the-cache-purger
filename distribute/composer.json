@@ -4,7 +4,7 @@
     "type" : "project",
     "homepage" : "https://kevinpirnie.com/",
     "readme" : "readme.txt",
-    "license" : "GPL-3.0-or-later",
+    "license" : "MIT",
     "prefer-stable": true,
     "authors" : [
         {
@@ -16,8 +16,8 @@
     ],
     "support" : {
         "email" : "support@kpirnie.com",
-        "issues" : "https://github.com/kpirnie/wpplugin-the-cache-purgerr/issues",
-        "source" : "https://github.com/kpirnie/wpplugin-the-cache-purgerr"
+        "issues" : "https://github.com/kpirnie/wpplugin-the-cache-purger/issues",
+        "source" : "https://github.com/kpirnie/wpplugin-the-cache-purger"
     },
     "funding" : [
         {

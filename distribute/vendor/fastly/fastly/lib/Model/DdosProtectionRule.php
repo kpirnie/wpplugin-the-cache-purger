@@ -2,7 +2,7 @@
 /**
  * DdosProtectionRule
  *
- * PHP version 7.3
+ * PHP version 8.0
  *
  * @category Class
  * @package  Fastly
@@ -65,6 +65,7 @@ class DdosProtectionRule implements ModelInterface, ArrayAccess, \JsonSerializab
         'host' => 'string',
         'asn' => 'string',
         'source_ip_prefix' => 'string',
+        'path' => 'string',
         'additional_attributes' => 'string[]'
     ];
 
@@ -88,6 +89,7 @@ class DdosProtectionRule implements ModelInterface, ArrayAccess, \JsonSerializab
         'host' => null,
         'asn' => null,
         'source_ip_prefix' => null,
+        'path' => null,
         'additional_attributes' => null
     ];
 
@@ -130,6 +132,7 @@ class DdosProtectionRule implements ModelInterface, ArrayAccess, \JsonSerializab
         'host' => 'host',
         'asn' => 'asn',
         'source_ip_prefix' => 'source_ip_prefix',
+        'path' => 'path',
         'additional_attributes' => 'additional_attributes'
     ];
 
@@ -151,6 +154,7 @@ class DdosProtectionRule implements ModelInterface, ArrayAccess, \JsonSerializab
         'host' => 'setHost',
         'asn' => 'setAsn',
         'source_ip_prefix' => 'setSourceIpPrefix',
+        'path' => 'setPath',
         'additional_attributes' => 'setAdditionalAttributes'
     ];
 
@@ -172,6 +176,7 @@ class DdosProtectionRule implements ModelInterface, ArrayAccess, \JsonSerializab
         'host' => 'getHost',
         'asn' => 'getAsn',
         'source_ip_prefix' => 'getSourceIpPrefix',
+        'path' => 'getPath',
         'additional_attributes' => 'getAdditionalAttributes'
     ];
 
@@ -230,7 +235,7 @@ class DdosProtectionRule implements ModelInterface, ArrayAccess, \JsonSerializab
      * @param mixed[] $data Associated array of property values
      *                      initializing the model
      */
-    public function __construct(array $data = null)
+    public function __construct(?array $data = null)
     {
         $this->container['created_at'] = $data['created_at'] ?? null;
         $this->container['updated_at'] = $data['updated_at'] ?? null;
@@ -244,6 +249,7 @@ class DdosProtectionRule implements ModelInterface, ArrayAccess, \JsonSerializab
         $this->container['host'] = $data['host'] ?? null;
         $this->container['asn'] = $data['asn'] ?? null;
         $this->container['source_ip_prefix'] = $data['source_ip_prefix'] ?? null;
+        $this->container['path'] = $data['path'] ?? null;
         $this->container['additional_attributes'] = $data['additional_attributes'] ?? null;
     }
 
@@ -380,7 +386,7 @@ class DdosProtectionRule implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets action
      *
-     * @param string|null $action Action types for a rule. Supported action values are default, block, log, off. The default action value follows the current protection mode of the associated service.
+     * @param string|null $action Action types for a rule. Supported action values are default, block, log, off, client_challenge. The default action value follows the current protection mode of the associated service.
      *
      * @return self
      */
@@ -555,6 +561,30 @@ class DdosProtectionRule implements ModelInterface, ArrayAccess, \JsonSerializab
     public function setSourceIpPrefix($source_ip_prefix)
     {
         $this->container['source_ip_prefix'] = $source_ip_prefix;
+
+        return $this;
+    }
+
+    /**
+     * Gets path
+     *
+     * @return string|null
+     */
+    public function getPath()
+    {
+        return $this->container['path'];
+    }
+
+    /**
+     * Sets path
+     *
+     * @param string|null $path URL path attribute.
+     *
+     * @return self
+     */
+    public function setPath($path)
+    {
+        $this->container['path'] = $path;
 
         return $this;
     }
