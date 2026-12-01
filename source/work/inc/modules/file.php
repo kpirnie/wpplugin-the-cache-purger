@@ -49,75 +49,52 @@ if (! trait_exists('FILE')) {
             // implement hook
             do_action('tcp_pre_file_purge');
 
-            // hold our built cache path variable
-            $_cache_path = '';
-
-            // if the WPCACHE path is set
-            if (defined('WPCACHEHOME')) {
-
-                // set the cache path to it
-                $_cache_path = WPCACHEHOME;
-
-                // otherwise, attempt to build one
-            } else {
-
-                // set it
-                $_cache_path = ABSPATH . 'wp-content/cache/';
+            // only purge the canonical cache directory under wp-content
+            $_content = realpath(WP_CONTENT_DIR);
+            if ($_content !== false) {
+                $_cache_path = $_content . DIRECTORY_SEPARATOR . 'cache';
+                if (! is_link($_cache_path) && realpath($_cache_path) === $_cache_path && is_dir($_cache_path)) {
+                    KPCPC::write_log("\tFILE PURGE");
+                    $this->full_delete($_cache_path);
+                }
             }
 
-            // log it
-            KPCPC::write_log("\tFILE PURGE");
-
-            // fire up our internal deleter
-            $this->full_delete($_cache_path);
-
-            // log the path cleared
-            KPCPC::write_log("\t\tPath: " . $_cache_path);
-
-            // implement hook
             do_action('tcp_post_file_purge');
         }
 
-        /** 
-         * full_delete
-         * 
-         * This method does the actual file or folder removal
-         * also works recursively
-         * 
+        /**
+         * Remove cache contents without following symbolic links.
+         *
          * @since 8.1
          * @access private
          * @author Kevin Pirnie <me@kpirnie.com>
          * @package The Cache Purger
-         * 
-         * @return void This method does not return anything
-         * 
+         *
+         * @param string $_path Canonical path to the cache directory.
+         * @return void
          */
         private function full_delete(string $_path): void
         {
+            try {
+                $_entries = new RecursiveIteratorIterator(
+                    new RecursiveDirectoryIterator($_path, FilesystemIterator::SKIP_DOTS),
+                    RecursiveIteratorIterator::CHILD_FIRST,
+                    RecursiveIteratorIterator::CATCH_GET_CHILD
+                );
+                foreach ($_entries as $_entry) {
+                    $_entry_path = $_entry->getPathname();
+                    if ($_entry->isLink() || realpath($_entry_path) !== $_entry_path) {
+                        continue;
+                    }
 
-            // let's utilize wordpress's filesystem global
-            global $wp_filesystem;
-
-            // if we do not have the global yet
-            if (empty($wp_filesystem)) {
-
-                // require the file
-                require_once ABSPATH . '/wp-admin/includes/file.php';
-
-                // initialize the wordpress filesystem
-                WP_Filesystem();
-            }
-
-            // if we still don't have it, there's nothing we can do
-            if (! $wp_filesystem instanceof WP_Filesystem_Base) {
-                return;
-            }
-
-            // make sure the path exists
-            if ($wp_filesystem->exists($_path)) {
-
-                // dump it recursively, path and all
-                $wp_filesystem->delete($_path, true);
+                    if ($_entry->isDir()) {
+                        @rmdir($_entry_path);
+                    } elseif ($_entry->isFile()) {
+                        wp_delete_file_from_directory($_entry_path, $_path);
+                    }
+                }
+            } catch (UnexpectedValueException $_exception) {
+                KPCPC::write_log("\tCould not read the file cache directory.");
             }
         }
     }

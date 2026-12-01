@@ -71,7 +71,7 @@ Exclusion lists are available for posts, pages, CPTs, GravityForms forms, and AC
 = Additional Features =
 
 * **Admin toolbar** — Select **Cache Purger > Purge the Cache** to clear the selected cache groups.
-* **Purge log** — Optional logging of every purge action to a log file in the site uploads directory, viewable directly in the settings UI with a one-click clear.
+* **Purge log** — Optional logging of every purge action to a private log file outside the web root, viewable directly in the settings UI with a one-click clear.
 * **Scheduled purges** — WP Cron / Action Scheduler integration with any built-in schedule.
 * **Scheduled log clearing** — Keep your log file tidy on its own schedule.
 * **Export / Import settings** — Move your configuration between sites in seconds.
@@ -117,9 +117,13 @@ Choose **Cache Purger > Purge the Cache** in the admin toolbar. The plugin clear
 
 By design. Activating per-subsite gives each site its own independent configuration, which is almost always what you want in a multisite environment.
 
+= How do I purge PageSpeed or Varnish behind Cloudflare? =
+
+Set `TCP_PURGE_ORIGIN_HOST` in `wp-config.php` to a DNS hostname that resolves directly to your origin and has a trusted HTTPS certificate. The server must accept requests for the public site Host header. Without this setting, the plugin skips these server purges when the site responds through Cloudflare.
+
 = Where is the purge log stored? =
 
-The plugin writes a log with a site-specific filename in the `the-cache-purger` subdirectory of your WordPress uploads directory. Enable **Log Purge Actions?** on the Settings tab, then open **Purge Log** to view or clear it. To clear it on a schedule, use **CRON Settings**.
+The plugin stores logs in a private site-specific directory under the system temporary directory by default. Set `TCP_PRIVATE_LOG_DIR` in `wp-config.php` to use an existing writable directory outside the web root for persistent logs. Enable **Log Purge Actions?** on the Settings tab, then open **Purge Log** to view or clear it. To clear it on a schedule, use **CRON Settings**.
 
 == Screenshots ==
 

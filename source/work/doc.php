@@ -58,7 +58,7 @@ defined('ABSPATH') || die('No direct script access allowed');
                 <strong><?php esc_html_e('Log Purge Actions?', 'the-cache-purger'); ?></strong>
                 <ul>
                     <li><?php esc_html_e('Option(s) Name:', 'the-cache-purger'); ?> <code>should_log</code></li>
-                    <li><?php esc_html_e('Enable logging to view or clear the log in the Purge Log tab. The log has a site-specific filename in the the-cache-purger subdirectory of your WordPress uploads directory.', 'the-cache-purger'); ?></li>
+                    <li><?php esc_html_e('Enable logging to view or clear the log in the Purge Log tab. Logs are stored outside the web root in a private directory. Set TCP_PRIVATE_LOG_DIR in wp-config.php to use a persistent directory.', 'the-cache-purger'); ?></li>
                 </ul>
             </li>
             <li>
@@ -272,6 +272,7 @@ defined('ABSPATH') || die('No direct script access allowed');
             </li>
 
         </ul>
+        <p><?php esc_html_e('For PageSpeed and Varnish behind Cloudflare, set TCP_PURGE_ORIGIN_HOST in wp-config.php to a hostname that reaches your origin directly and has a trusted HTTPS certificate.', 'the-cache-purger'); ?></p>
         <h2 id="kpcp_cron_settings"><?php esc_html_e('CRON Action Settings', 'the-cache-purger'); ?></h2>
         <p class="kpcp_nav"><a href="#kpcp_top"><?php esc_html_e('TOP', 'the-cache-purger'); ?></a> | <a href="#kpcp_desc"><?php esc_html_e('DESCRIPTION', 'the-cache-purger'); ?></a> | <a href="#kpcp_features"><?php esc_html_e('FEATURES', 'the-cache-purger'); ?></a> | <a href="#kpcp_settings"><?php esc_html_e('SETTINGS', 'the-cache-purger'); ?></a> | <a href="#kpcp_api_settings"><?php esc_html_e('API/SERVER SETTINGS', 'the-cache-purger'); ?></a> | <a href="#kpcp_cron_settings"><?php esc_html_e('CRON Action SETTINGS', 'the-cache-purger'); ?></a> | <a href="#kpcp_in_the_works"><?php esc_html_e('IN THE WORKS', 'the-cache-purger'); ?></a></p>
         <ul>

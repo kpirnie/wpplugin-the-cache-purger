@@ -174,6 +174,14 @@ Activate the plugin separately on each subsite you want to manage.
 
 ## Important Notes
 
+### Private purge logs
+
+Logs use a private site-specific directory under the system temporary directory by default. For persistent storage, set `TCP_PRIVATE_LOG_DIR` in `wp-config.php` to an existing writable directory outside the web root.
+
+### PageSpeed and Varnish behind Cloudflare
+
+Set `TCP_PURGE_ORIGIN_HOST` in `wp-config.php` to a DNS hostname that reaches the origin directly and presents a trusted HTTPS certificate for that hostname. The origin must accept the public site's Host header. Without a configured origin, PageSpeed and Varnish purges are skipped when the site responds through Cloudflare.
+
 ### NitroPack Integration
 NitroPack has its own methodology for clearing and managing most server-based caches. As a result, we cannot log items that NitroPack removes, overwrites, manages, or flushes during its purge processes.
 
