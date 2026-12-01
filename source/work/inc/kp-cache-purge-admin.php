@@ -603,7 +603,7 @@ if (! class_exists('KP_Cache_Purge_Admin')) {
                     'id' => 'should_log',
                     'type' => 'switch',
                     'label' => __('Log Purge Actions?', 'the-cache-purger'),
-                    'description' => __('This will attempt to write a log of all purge actions performed.<br />The file location is: <code>' . KPCPC::get_log_path() . '</code><br /><strong>NOTE: </strong>Make sure you hard refresh this page once you save the settings.', 'the-cache-purger'), // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText
+                    'description' => __('Write purge activity to private storage. Open the Purge Log tab to view or clear it.', 'the-cache-purger'),
                     'default' => false,
                 ),
 
@@ -857,36 +857,21 @@ if (! class_exists('KP_Cache_Purge_Admin')) {
          */
         private function kpcp_purge_log(): string
         {
+            if (! current_user_can('manage_options')) {
+                return '';
+            }
 
-            // hold the return
-            $_ret = '';
-
-            // setup the path
             $_path = KPCPC::get_log_path();
-
-            // if the file exists
-            if (file_exists($_path) && is_readable($_path)) {
-
-                // start the output buffer
-                ob_start();
-
-                // include the doc file
-                include $_path;
-
-                // include the documentation
-                $_ret = ob_get_contents();
-
-                // clean and end the output buffer
-                ob_end_clean();
+            if ($_path === '') {
+                return esc_html__('Private purge log storage is unavailable.', 'the-cache-purger');
             }
 
-            // if the log is actually empty
-            if (empty($_ret)) {
-                $_ret =  __('The log is currently empty...', 'the-cache-purger');
+            $_contents = is_readable($_path) ? file_get_contents($_path) : '';
+            if ($_contents === false || $_contents === '') {
+                $_contents = __('The log is currently empty...', 'the-cache-purger');
             }
 
-            // return it
-            return sprintf('<pre>%s</pre>', $_ret);
+            return sprintf('<pre>%s</pre>', esc_html($_contents));
         }
 
         /** 

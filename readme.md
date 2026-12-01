@@ -4,9 +4,8 @@
 [![GitHub Issues](https://img.shields.io/github/issues/kpirnie/wpplugin-the-cache-purger?style=for-the-badge&logo=github&color=006400&logoColor=white&labelColor=000)](https://github.com/kpirnie/wpplugin-the-cache-purger/issues)
 [![License: MIT](https://img.shields.io/badge/License-MIT-orange.svg?style=for-the-badge&logo=opensourceinitiative&logoColor=white&labelColor=000)](LICENSE)
 [![PHP](https://img.shields.io/badge/Up%20To-php8.5-777BB4?logo=php&logoColor=white&style=for-the-badge&labelColor=000)](https://php.net)
-[![WordPress](https://img.shields.io/badge/Min.%20WP-6.9-3858e9?logo=wordpress&logoColor=white&style=for-the-badge&labelColor=000)](https://php.net)
+[![WordPress](https://img.shields.io/badge/Min.%20WP-6.9-3858e9?logo=wordpress&logoColor=white&style=for-the-badge&labelColor=000)](https://wordpress.org)
 [![Kevin Pirnie](https://img.shields.io/badge/-KevinPirnie.com-000d2d?style=for-the-badge&labelColor=000&logoColor=white&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIxLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgPGNpcmNsZSBjeD0iMTIiIGN5PSIxMiIgcj0iMTAiLz4KICA8ZWxsaXBzZSBjeD0iMTIiIGN5PSIxMiIgcng9IjQuNSIgcnk9IjEwIi8+CiAgPGxpbmUgeDE9IjIiIHkxPSIxMiIgeDI9IjIyIiB5Mj0iMTIiLz4KICA8bGluZSB4MT0iNC41IiB5MT0iNi41IiB4Mj0iMTkuNSIgeTI9IjYuNSIvPgogIDxsaW5lIHgxPSI0LjUiIHkxPSIxNy41IiB4Mj0iMTkuNSIgeTI9IjE3LjUiLz4KPC9zdmc+Cg==)](https://kevinpirnie.com/)
-
 
 A comprehensive WordPress plugin that automatically purges all server-side caching methods when your website content changes. This plugin eliminates the need to manually clear caches across multiple systems by providing a unified solution for cache management.
 
@@ -82,7 +81,7 @@ Cache purging is configurable and triggers on the following actions:
 - **Content Updates**: Posts, Pages, Custom Post Types
 - **Taxonomy Changes**: Categories, Tags, Custom Taxonomies  
 - **Site Structure**: Widgets, Menus
-- **System Changes**: Plugin updates, Settings & Options changes
+- **System Changes**: Core, plugin, and theme updates, WordPress database upgrades, and plugin activation or deactivation
 - **Plugin Integration**: 
   - Gravity Forms (if installed)
   - Advanced Custom Fields (if installed) 
@@ -91,7 +90,6 @@ Cache purging is configurable and triggers on the following actions:
 ### Additional Features
 
 - **Manual Purging**: Clear caches on-demand from the admin interface
-- **WP-CLI Support**: Clear caches via command line interface
 - **Background Processing**: Uses WooCommerce Action Scheduler for efficient processing
 - **Logging**: Optional logging of purge activities with cron-based log clearing
 - **Selective Purging**: Choose which types of caches to purge
@@ -120,19 +118,19 @@ Cache purging is configurable and triggers on the following actions:
 
 After activation, configure the plugin through the WordPress admin:
 
-1. Navigate to the plugin settings page
+1. Open **Cache Purger** in the WordPress admin menu
 2. **General Settings**: Configure which events trigger cache purging
 3. **Cache Types**: Select which caching systems to purge
 4. **API Settings**: Configure credentials for CDN and remote cache services
 5. **Logging**: Enable/disable activity logging
-6. **Manual Purge**: Use the master purge button for immediate cache clearing
+6. **Manual Purge**: Use **Cache Purger > Purge the Cache** in the admin toolbar
 
 ### API Configuration
 
 For services requiring API credentials:
-- **Cloudflare**: Enter your API key and zone information
+- **Cloudflare**: Enter your API token and zone ID
 - **Sucuri**: Provide API credentials 
-- **Fastly CDN**: Configure API key and service ID
+- **Fastly CDN**: Configure the API token and service ID
 - **Redis**: Set database ID, authentication, and key prefix
 - **Remote Memcache/Memcached**: Configure connection details
 
@@ -143,30 +141,16 @@ Once configured, the plugin automatically purges relevant caches when:
 - You publish or update posts/pages
 - You modify widgets or menus
 - You change plugin settings
-- Supported plugins (Gravity Forms, ACF, WooCommerce) are updated
+- You save or trash a Gravity Forms form or ACF field group, or save WooCommerce settings
 
 ### Manual Purging
-- Use the **Master Purge** button in the plugin settings
-- Purge individual cache types as needed
-- Monitor purge activity through the logging interface
-
-### WP-CLI Usage
-Clear all caches via command line:
-
-```bash
-wp the_cache purge
-```
-
-**Additional CLI Options:**
-- For root users: `wp the_cache purge --allow-root`
-- For multisite networks: `wp the_cache purge --url=https://yoursite.com`
-
-*Note: CLI functionality was removed in version 2.1.36 but may be reinstated in future versions.*
+- Choose **Cache Purger > Purge the Cache** in the admin toolbar to clear the selected cache groups.
+- Enable **Log Purge Actions?** in Settings to view purge activity in **Purge Log**. Configure scheduled purges and log clearing under **CRON Settings**.
 
 ## Requirements
 
-- **WordPress**: 5.6 or higher
-- **PHP**: 8.2 or higher (8.5 compatible)
+- **WordPress**: 6.9 or higher
+- **PHP**: 8.2 or higher
 - **WordPress Version Tested**: Up to 7.2
 
 ## Frequently Asked Questions
@@ -184,20 +168,60 @@ Yes! The plugin includes settings to select which types of caches should be purg
 The plugin uses WooCommerce's Action Scheduler to handle purging in the background, minimizing impact on your site's performance. Long-running purge operations are handled via WordPress cron jobs.
 
 ### Does it support multisite?
-Yes, the plugin is compatible with WordPress multisite installations.
+Activate the plugin separately on each subsite you want to manage.
 
 ## Important Notes
 
+### Private purge logs
+
+Logs use a private site-specific directory under the system temporary directory by default. For persistent storage, set `TCP_PRIVATE_LOG_DIR` in `wp-config.php` to an existing writable directory outside the web root.
+
+### PageSpeed and Varnish behind Cloudflare
+
+Set `TCP_PURGE_ORIGIN_HOST` in `wp-config.php` to a DNS hostname that reaches the origin directly and presents a trusted HTTPS certificate for that hostname. The origin must accept the public site's Host header. Without a configured origin, PageSpeed and Varnish purges are skipped when the site responds through Cloudflare.
+
 ### NitroPack Integration
 NitroPack has its own methodology for clearing and managing most server-based caches. As a result, we cannot log items that NitroPack removes, overwrites, manages, or flushes during its purge processes.
-
-### PHP Dynamic Properties Notice
-The Fastly CDN integration may generate PHP 8 notices about Dynamic Properties. This is a known issue with the Fastly library that will be resolved when Fastly updates their code.
 
 ### Performance Considerations
 - Long purge operations are moved to background processing to avoid admin interface slowdowns
 - Cron-based scheduling prevents performance issues during high-traffic periods
 - Logging can be disabled to improve performance if detailed purge tracking isn't needed
+
+## Changelog Highlights
+
+See the [full changelog](source/readme.txt#changelog) in the WordPress.org readme.
+
+### Version 2.1.36
+- ⬆️ PHP 8.1 minimum requirement
+- 🔄 Updated vendor libraries
+- ➖ Removed CLI clearing functionality
+- 🏗️ Restructured common functionality for better performance
+- ➕ Added Redis prefix/key support
+- 🐛 Fixed Redis database flush issues
+
+### Version 2.1.01
+- ✅ WordPress Core 6.9 compatibility
+- ✅ PHP 8.4 compatibility verified
+- ➕ Added Redis database ID and authentication support
+- 🔄 Updated Fastly CDN and Action Scheduler libraries
+- ⚠️ Added notice for PHP 8.0 and lower versions
+
+### Version 2.0.11
+- ➕ Added SpinUpWP support
+- 🔄 Updated documentation and libraries
+- 🐛 Fixed Action Scheduler background job calls
+
+### Version 1.9.89
+- ➕ Added Fastly CDN purge support
+- 🔄 Replaced WordPress cron with WooCommerce Action Scheduler
+- ➕ Added new hooks: `tcp_cron_cache_purge`, `tcp_cron_log_purge`, `tcp_long_cache_purge`
+
+### Version 1.9.27
+- ➕ Added Flying Press plugin support
+- ➕ New setting for selecting cache types to purge
+
+For complete changelog, see the plugin's WordPress.org page.
 
 ## Hooks & Filters
 
@@ -227,11 +251,11 @@ The plugin provides numerous action hooks for developers:
 For general support questions, please visit the [WordPress.org plugin support forum](https://wordpress.org/support/plugin/the-cache-purger/).
 
 ### Professional Support  
-For complex configurations or professional assistance, contact the developer at: https://kevinpirnie.com/about-kevin-pirnie/lets-talk/
+For complex configurations or professional assistance, contact the developer at: https://kevp.us/contact
 
 ## Contributing
 
-The Cache Purger is open source software. Contributions are welcome!
+See the [contribution guide](CONTRIBUTING.md) for setup and pull requests. Report security issues privately using the [security policy](SECURITY.md).
 
 - **Browse the code**: [Plugin Trac](https://plugins.trac.wordpress.org/browser/the-cache-purger/)
 - **SVN Repository**: [The Cache Purger SVN](https://plugins.svn.wordpress.org/the-cache-purger/)
@@ -239,10 +263,6 @@ The Cache Purger is open source software. Contributions are welcome!
 
 ### Translation
 Help translate the plugin into your language at [WordPress Translate](https://translate.wordpress.org/projects/wp-plugins/the-cache-purger).
-
-## Security
-
-Report vulnerabilities privately using the instructions in the [security policy](SECURITY.md).
 
 ## License
 

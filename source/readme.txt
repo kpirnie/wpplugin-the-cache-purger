@@ -63,15 +63,15 @@ Configure purges to fire automatically on any combination of the following WordP
 * Advanced Custom Fields field group save / trash *(requires ACF)*
 * WooCommerce settings save *(requires WooCommerce)*
 * Plugin activation / deactivation
-* Core / plugin / theme updates
+* Core / plugin / theme updates and WordPress database upgrades
 * Plugin settings save *(this plugin's own settings page)*
 
 Exclusion lists are available for posts, pages, CPTs, GravityForms forms, and ACF field groups — so you can carve out anything that shouldn't trigger a purge.
 
 = Additional Features =
 
-* **Admin bar button** — Master Cache Purge available on every admin page, one click from anywhere.
-* **Purge log** — Optional logging of every purge action to `wp-content/purge.log`, viewable directly in the settings UI with a one-click clear.
+* **Admin toolbar** — Select **Cache Purger > Purge the Cache** to clear the selected cache groups.
+* **Purge log** — Optional logging of every purge action to a private log file outside the web root, viewable directly in the settings UI with a one-click clear.
 * **Scheduled purges** — WP Cron / Action Scheduler integration with any built-in schedule.
 * **Scheduled log clearing** — Keep your log file tidy on its own schedule.
 * **Export / Import settings** — Move your configuration between sites in seconds.
@@ -83,9 +83,9 @@ Exclusion lists are available for posts, pages, CPTs, GravityForms forms, and AC
    * Alternatively, upload the zip directly via **Plugins > Add New > Upload Plugin**.
    * Or search for "The Cache Purger" in the WordPress Plugin Repository and install from there.
 2. Activate the plugin through the **Plugins** menu in WordPress.
-3. Navigate to **The Cache Purge** in your admin menu to configure settings.
+3. Navigate to **Cache Purger** in your admin menu to configure settings.
 
-**Requirements:** PHP 8.2 or higher. WordPress 6.0 or higher.
+**Requirements:** PHP 8.2 or higher. WordPress 6.2 or higher.
 
 == Frequently Asked Questions ==
 
@@ -99,7 +99,7 @@ On a fresh install, Plugin Caches, WordPress Caches, Server Caches, and Memory C
 
 = How do I set up Cloudflare, Sucuri, or Fastly purging? =
 
-Go to **The Cache Purge > API/Server Settings**, enter your credentials, and make sure "API Caches" is included in your **Caches To Purge** selection on the Settings tab.
+Go to **Cache Purger > API/Server Settings**, enter your credentials, and make sure "API Caches" is included in your **Caches To Purge** selection on the Settings tab.
 
 = How do I configure remote Redis, Memcache, or Memcached servers? =
 
@@ -109,21 +109,21 @@ Also under **API/Server Settings**. Enable the relevant toggle, then add your se
 
 Yes. When you enable purging for posts, pages, or CPTs, an exclusion selector appears below it. Any content selected there will be ignored when saved or updated.
 
-= How do I run a purge from the command line? =
+= How do I run a manual purge? =
 
-```
-wp the_cache purge
-```
-
-Add `--allow-root` if running as root. On a multisite, add `--url=https://yoursite.com` to target a specific subsite.
+Choose **Cache Purger > Purge the Cache** in the admin toolbar. The plugin clears the groups selected under **Caches To Purge**.
 
 = Why can't this plugin be network-activated on a multisite? =
 
 By design. Activating per-subsite gives each site its own independent configuration, which is almost always what you want in a multisite environment.
 
+= How do I purge PageSpeed or Varnish behind Cloudflare? =
+
+Set `TCP_PURGE_ORIGIN_HOST` in `wp-config.php` to a DNS hostname that resolves directly to your origin and has a trusted HTTPS certificate. The server must accept requests for the public site Host header. Without this setting, the plugin skips these server purges when the site responds through Cloudflare.
+
 = Where is the purge log stored? =
 
-At `{ABSPATH}wp-content/uploads/the-cache-purger/*`. Enable logging under **Settings > Log Purge Actions?** and it will be viewable directly in the **The Purge Log** tab. You can clear it manually from that tab, or set it to auto-clear on a schedule under **CRON Action Settings**.
+The plugin stores logs in a private site-specific directory under the system temporary directory by default. Set `TCP_PRIVATE_LOG_DIR` in `wp-config.php` to use an existing writable directory outside the web root for persistent logs. Enable **Log Purge Actions?** on the Settings tab, then open **Purge Log** to view or clear it. To clear it on a schedule, use **CRON Settings**.
 
 == Screenshots ==
 

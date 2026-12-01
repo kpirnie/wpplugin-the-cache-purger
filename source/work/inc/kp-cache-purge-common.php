@@ -96,6 +96,15 @@ if (! class_exists('KP_Cache_Purge_Common')) {
             // hook for clearing the purge log ajainly
             add_action('wp_ajax_tcp_clear_log', [__CLASS__, 'ajax_clear_log']);
 
+            // move both legacy logs even if logging has since been disabled
+            add_action('admin_init', function (): void {
+                if (current_user_can('manage_options') && ! get_option('kpcp_private_logs_migrated')) {
+                    if (self::get_log_path() !== '' && self::get_log_path('exceptions') !== '') {
+                        update_option('kpcp_private_logs_migrated', true, false);
+                    }
+                }
+            });
+
             // we'll need a message in wp-admin for PHP 8 compatibility
             add_action('admin_notices', function (): void {
 
@@ -144,7 +153,9 @@ if (! class_exists('KP_Cache_Purge_Common')) {
             if (! current_user_can('manage_options')) {
                 wp_send_json_error(['message' => __('Unauthorized', 'the-cache-purger')]);
             }
-            self::do_log_purge();
+            if (! self::do_log_purge()) {
+                wp_send_json_error(['message' => __('Could not clear the purge log.', 'the-cache-purger')], 500);
+            }
             wp_send_json_success(['message' => __('Log cleared.', 'the-cache-purger')]);
         }
 
@@ -227,7 +238,9 @@ if (! class_exists('KP_Cache_Purge_Common')) {
             check_admin_referer('tcp_log_purge');
 
             // clear the log
-            self::do_log_purge();
+            if (! self::do_log_purge()) {
+                wp_die(esc_html__('Could not clear the purge log.', 'the-cache-purger'), '', 500);
+            }
 
             // safely redirect back
             wp_safe_redirect(wp_get_referer() ?: admin_url('admin.php?page=kpcp_settings&tab=log'));
@@ -453,22 +466,14 @@ if (! class_exists('KP_Cache_Purge_Common')) {
          * @author Kevin Pirnie <me@kpirnie.com>
          * @package The Cache Purger
          * 
-         * @return void Returns nothing
+         * @return bool Whether the purge log was cleared
          * 
          */
-        public static function do_log_purge(): void
+        public static function do_log_purge(): bool
         {
+            $_path = self::get_log_path();
 
-            // get the logs path
-            $_l_path = self::get_log_path();
-
-            // use WP Filesystem to clear the log
-            global $wp_filesystem;
-            if (empty($wp_filesystem)) {
-                require_once ABSPATH . '/wp-admin/includes/file.php';
-                WP_Filesystem();
-            }
-            $wp_filesystem->put_contents($_l_path, '', FS_CHMOD_FILE);
+            return $_path !== '' && (! file_exists($_path) || file_put_contents($_path, '', LOCK_EX) !== false);
         }
 
         /** 
@@ -823,8 +828,89 @@ if (! class_exists('KP_Cache_Purge_Common')) {
                 'acf' => array('acf/update_field_group', 'acf/trash_field_group'),
                 'settings' => array('woocommerce_settings_saved', 'pre_set_transient_settings_errors', 'update_option_kpcp_settings'), // no matter what, we'll purge on this
                 'plugin' => array('activated_plugin', 'deactivated_plugin'), // no matter what, we'll purge on this
-                'updates' => array('upgrader_process_complete', '_core_updated_successfully'), // no matter what, we'll purge on this
+                'updates' => array('upgrader_process_complete', '_core_updated_successfully', 'after_db_upgrade'), // no matter what, we'll purge on this
             );
+        }
+
+        /**
+         * Resolve the endpoint used for PageSpeed and Varnish purges.
+         *
+         * @since 8.1
+         * @access public
+         * @static
+         * @author Kevin Pirnie <me@kpirnie.com>
+         * @package The Cache Purger
+         *
+         * @return array Endpoint URL, site URL parts, request headers, and probe response.
+         */
+        public static function get_origin_purge_target(): array
+        {
+            $_home = get_home_url();
+            $_site = wp_parse_url($_home);
+            if (empty($_site['host']) || ! in_array($_site['scheme'] ?? '', array('http', 'https'), true)) {
+                return array();
+            }
+
+            $_headers = array();
+            if (defined('TCP_PURGE_ORIGIN_HOST')) {
+                $_host = TCP_PURGE_ORIGIN_HOST;
+                if (! is_string($_host) || ! filter_var($_host, FILTER_VALIDATE_DOMAIN, FILTER_FLAG_HOSTNAME) || filter_var($_host, FILTER_VALIDATE_IP)) {
+                    return array();
+                }
+
+                $_base = 'https://' . $_host;
+                $_headers['Host'] = $_site['host'] . (isset($_site['port']) ? ':' . $_site['port'] : '');
+                $_response = wp_remote_head($_base . ($_site['path'] ?? '/'), array('headers' => $_headers, 'redirection' => 0, 'sslverify' => true));
+            } else {
+                $_base = $_site['scheme'] . '://' . $_site['host'] . (isset($_site['port']) ? ':' . $_site['port'] : '');
+                $_response = wp_remote_head($_home, array('redirection' => 0, 'sslverify' => true));
+            }
+
+            $_status = wp_remote_retrieve_response_code($_response);
+            if (is_wp_error($_response) || $_status < 200 || ($_status >= 300 && $_status < 400)
+                || wp_remote_retrieve_header($_response, 'cf-ray')
+                || str_contains(strtolower((string) wp_remote_retrieve_header($_response, 'server')), 'cloudflare')) {
+                return array();
+            }
+
+            return array($_base, $_site, $_headers, $_response);
+        }
+
+        /**
+         * Send purge requests for the site's own permalinks.
+         *
+         * @since 8.1
+         * @access public
+         * @static
+         * @author Kevin Pirnie <me@kpirnie.com>
+         * @package The Cache Purger
+         *
+         * @param array $_target Endpoint URL and site URL parts.
+         * @param array $_headers Headers specific to the cache integration.
+         * @return void
+         */
+        public static function purge_origin_urls(array $_target, array $_headers = array()): void
+        {
+            list($_base, $_site, $_origin_headers) = $_target;
+            $_args = array(
+                'method'      => 'PURGE',
+                'redirection' => 0,
+                'sslverify'   => true,
+                'headers'     => $_origin_headers + $_headers,
+            );
+
+            foreach (self::get_urls() as $_url) {
+                $_link = wp_parse_url($_url);
+                if (strcasecmp($_link['host'] ?? '', $_site['host']) !== 0
+                    || ($_link['scheme'] ?? '') !== $_site['scheme']
+                    || ($_link['port'] ?? null) !== ($_site['port'] ?? null)) {
+                    continue;
+                }
+
+                $_path = $_link['path'] ?? '/';
+                $_query = isset($_link['query']) ? '?' . $_link['query'] : '';
+                wp_remote_request($_base . $_path . $_query, $_args);
+            }
         }
 
         /** 
@@ -844,41 +930,87 @@ if (! class_exists('KP_Cache_Purge_Common')) {
         public static function get_log_path(string $_type = 'purge'): string
         {
 
-            // get or create the log filename salt
-            $_salt = get_option('kpcp_log_salt');
-            if (empty($_salt)) {
-                $_salt = wp_generate_password(32, false, false);
-                update_option('kpcp_log_salt', $_salt, false);
+            if (! in_array($_type, array('purge', 'exceptions'), true)) {
+                return '';
             }
 
-            // setup the log directory in uploads
-            $_dir = wp_upload_dir()['basedir'] . '/the-cache-purger';
-
-            // make sure the directory exists and is not web accessible
-            if (! is_dir($_dir)) {
-                wp_mkdir_p($_dir);
-            }
-            if (! file_exists($_dir . '/.htaccess')) {
-                file_put_contents($_dir . '/.htaccess', "Require all denied\n", LOCK_EX);
-            }
-            if (! file_exists($_dir . '/index.php')) {
-                file_put_contents($_dir . '/index.php', "<?php\n// silence is golden\n", LOCK_EX);
+            // use a private directory outside the web roots
+            $_base = defined('TCP_PRIVATE_LOG_DIR') ? TCP_PRIVATE_LOG_DIR : sys_get_temp_dir();
+            if (! is_string($_base) || $_base === '' || ($_base = realpath($_base)) === false) {
+                return '';
             }
 
-            // build the hashed log path
-            $_path = $_dir . '/' . $_type . '-' . substr(wp_hash($_type . $_salt), 0, 16) . '.log';
-
-            // migrate the legacy web-readable log if it still exists
-            $_legacy = ABSPATH . 'wp-content/' . (($_type === 'purge') ? 'purge.log' : 'purge-exceptions.log');
-            if (file_exists($_legacy)) {
-                $_content = file_get_contents($_legacy);
-                if (! empty($_content)) {
-                    file_put_contents($_path, $_content, FILE_APPEND | LOCK_EX);
+            foreach (array(ABSPATH, WP_CONTENT_DIR, wp_upload_dir()['basedir'], $_SERVER['DOCUMENT_ROOT'] ?? '') as $_root) {
+                $_root = $_root !== '' ? realpath($_root) : false;
+                if ($_root !== false && str_starts_with(wp_normalize_path($_base) . '/', rtrim(wp_normalize_path($_root), '/') . '/')) {
+                    return '';
                 }
-                wp_delete_file($_legacy);
             }
 
-            // return the path
+            $_dir = $_base . '/the-cache-purger-' . hash_hmac('sha256', ABSPATH . '|' . get_current_blog_id(), wp_salt());
+            if ((! is_dir($_dir) && ! @mkdir($_dir, 0700) && ! is_dir($_dir)) || is_link($_dir)) {
+                return '';
+            }
+
+            $_permissions = fileperms($_dir);
+            if ($_permissions === false || ($_permissions & 0077) !== 0 || ! is_writable($_dir) || (function_exists('posix_geteuid') && fileowner($_dir) !== posix_geteuid())) {
+                return '';
+            }
+
+            $_path = $_dir . '/' . $_type . '.log';
+            if (is_link($_path) || (file_exists($_path) && ! is_file($_path))) {
+                return '';
+            }
+
+            // bring the old logs into private storage before using the new path
+            $_legacy_name = $_type === 'purge' ? 'purge.log' : 'purge-exceptions.log';
+            $_legacy_paths = array(ABSPATH . 'wp-content/' . $_legacy_name);
+            $_salt = get_option('kpcp_log_salt');
+            if (is_string($_salt) && $_salt !== '') {
+                $_legacy_paths[] = wp_upload_dir()['basedir'] . '/the-cache-purger/' . $_type . '-' . substr(wp_hash($_type . $_salt), 0, 16) . '.log';
+            }
+
+            foreach ($_legacy_paths as $_legacy) {
+                if (! is_file($_legacy) || is_link($_legacy)) {
+                    continue;
+                }
+
+                $_log = fopen($_path, 'c+b');
+                if ($_log === false) {
+                    return '';
+                }
+
+                if (! flock($_log, LOCK_EX)) {
+                    fclose($_log);
+                    return '';
+                }
+
+                clearstatcache(true, $_legacy);
+                $_migrated = ! file_exists($_legacy);
+                if (! $_migrated && is_file($_legacy) && ! is_link($_legacy) && fseek($_log, 0, SEEK_END) === 0) {
+                    $_offset = ftell($_log);
+                    $_old_log = fopen($_legacy, 'rb');
+                    if ($_old_log !== false) {
+                        if ($_offset !== false) {
+                            $_old_stat = fstat($_old_log);
+                            $_migrated = $_old_stat !== false
+                                && stream_copy_to_stream($_old_log, $_log) === $_old_stat['size']
+                                && fflush($_log);
+                        }
+                        fclose($_old_log);
+                        $_migrated = $_migrated && unlink($_legacy);
+                        if (! $_migrated && $_offset !== false) {
+                            ftruncate($_log, $_offset);
+                        }
+                    }
+                }
+
+                fclose($_log);
+                if (! $_migrated) {
+                    return '';
+                }
+            }
+
             return $_path;
         }
 
@@ -907,6 +1039,9 @@ if (! class_exists('KP_Cache_Purge_Common')) {
 
                 // set a path to hold the purge log
                 $_path = self::get_log_path();
+                if ($_path === '') {
+                    return;
+                }
 
                 // I want to append a timestamp to the message
                 $_message = '[' . current_time('mysql') . ']: ' . $_msg . PHP_EOL;
@@ -947,6 +1082,9 @@ if (! class_exists('KP_Cache_Purge_Common')) {
 
             // set a path to hold the exception log
             $_path = self::get_log_path('exceptions');
+            if ($_path === '') {
+                return;
+            }
 
             // I want to append a timestamp to the message
             $_message = '[' . current_time('mysql') . ']: ' . $_msg . PHP_EOL;

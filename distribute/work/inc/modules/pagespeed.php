@@ -45,81 +45,14 @@ if (! trait_exists('PAGESPEED')) {
          */
         private function purge_pagespeed_caches(): void
         {
-
-            // implement hook
             do_action('tcp_pre_pagespeed_purge');
 
-            // hold possible pagespeed headers
-            $_ps_headers = array('x-mod-pagespeed', 'x-page-speed');
-
-            // get the remote URL's headers only
-            $_res = wp_get_http_headers(site_url());
-
-            // check if there's an error
-            if (is_wp_error($_res)) {
-
-                // there was.  this means we cannot purge this cache, so dump out of the method
-                return;
-            }
-
-            // cast it as an array, and reset the index
-            // NOTE: we have to do this, because the WP Dev page lies, this is not returned as an array, it's returned as a object(Requests_Utility_CaseInsensitiveDictionary)
-            $_headers = array_values((array) $_res);
-
-            // check that our header return is actually an array & check if our pagespeed headers are in the response headers
-            if (empty($_headers[0]) || ! is_array($_headers[0]) || ! array_intersect($_ps_headers, array_keys($_headers[0]))) {
-
-                // the are not, this means the pagespeed module is not installed on the server, and we can dump out of this method
-                return;
-            }
-
-            // hold a "is cloudflare" flag
-            $_is_cf = (isset($_headers[0]['server']) && (strpos($_headers[0]['server'], 'cloudflare') !== false));
-
-            // hold our default request arguments
-            $_args = array(
-                'method' => 'PURGE',
-                'redirection' => 0,
-            );
-
-            // get the server IP
-            $_server_ip = isset($_SERVER['SERVER_ADDR']) ? filter_var(wp_unslash($_SERVER['SERVER_ADDR']) ?? '', FILTER_VALIDATE_IP) : '';
-
-            // get our URL list
-            $_urls = KPCPC::get_urls();
-
-            // make sure we have some returned
-            if ($_urls) {
-
-                // loop them
-                foreach ($_urls as $_url) {
-
-                    // if it is run through cloudflare
-                    if ($_is_cf) {
-
-                        // parse the url
-                        $_link = wp_parse_url($_url);
-
-                        // rebuild the URL
-                        $_url = $_link['scheme'] . '://' . $_server_ip . $_link['path'];
-
-                        // set some more arguments
-                        $_args['redirection'] = 5; // -L
-                        // the request is made against the origin IP rather than the hostname,
-                        // so the certificate will never match — verification cannot apply here
-                        $_args['sslverify'] = false; // -k
-                        $_args['headers'] = 'host: ' . $_link['host'];
-                    }
-
-                    // make the remote PURGE request
-                    wp_remote_request($_url, $_args);
-                }
-
-                // log the purge
+            $_target = KPCPC::get_origin_purge_target();
+            if ($_target && (wp_remote_retrieve_header($_target[3], 'x-mod-pagespeed') || wp_remote_retrieve_header($_target[3], 'x-page-speed'))) {
+                KPCPC::purge_origin_urls($_target);
                 KPCPC::write_log("\t\tPAGESPEED PURGE");
             }
 
-            // implement hook
             do_action('tcp_post_pagespeed_purge');
         }
     }

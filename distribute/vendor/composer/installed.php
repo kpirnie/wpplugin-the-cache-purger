@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'kevinpirnie/the-cache-purger',
-        'pretty_version' => 'dev-main',
-        'version' => 'dev-main',
-        'reference' => 'e59e507340927721b6e35552e30cfd420c9f7610',
+        'pretty_version' => 'dev-develop',
+        'version' => 'dev-develop',
+        'reference' => '14fbddaeaa5a6188d7c08764476eb13e95a3f488',
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -56,9 +56,9 @@
             'dev_requirement' => false,
         ),
         'kevinpirnie/the-cache-purger' => array(
-            'pretty_version' => 'dev-main',
-            'version' => 'dev-main',
-            'reference' => 'e59e507340927721b6e35552e30cfd420c9f7610',
+            'pretty_version' => 'dev-develop',
+            'version' => 'dev-develop',
+            'reference' => '14fbddaeaa5a6188d7c08764476eb13e95a3f488',
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
