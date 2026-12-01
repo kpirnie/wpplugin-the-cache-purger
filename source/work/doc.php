@@ -19,13 +19,13 @@ defined('ABSPATH') || die('No direct script access allowed');
 <article class="kptcp-doc-content" id="kpcp_top">
     <main>
         <h2 id="kpcp_desc"><?php esc_html_e('Description', 'the-cache-purger'); ?></h2>
-        <p class="kpcp_nav"><a href="#kpcp_top"><?php esc_html_e('TOP', 'the-cache-purger'); ?></a> | <a href="#kpcp_desc"><?php esc_html_e('DESCRIPTION', 'the-cache-purger'); ?></a> | <a href="#kpcp_features"><?php esc_html_e('FEATURES', 'the-cache-purger'); ?></a> | <a href="#kpcp_settings"><?php esc_html_e('SETTINGS', 'the-cache-purger'); ?></a> | <a href="#kpcp_api_settings"><?php esc_html_e('API/SERVER SETTINGS', 'the-cache-purger'); ?></a> | <a href="#kpcp_cron_settings"><?php esc_html_e('CRON Action SETTINGS', 'the-cache-purger'); ?></a> | <a href="#kpcp_cron_settings"><?php esc_html_e('CRON Action SETTINGS', 'the-cache-purger'); ?></a> | <a href="#kpcp_in_the_works"><?php esc_html_e('IN THE WORKS', 'the-cache-purger'); ?></a></p>
+        <p class="kpcp_nav"><a href="#kpcp_top"><?php esc_html_e('TOP', 'the-cache-purger'); ?></a> | <a href="#kpcp_desc"><?php esc_html_e('DESCRIPTION', 'the-cache-purger'); ?></a> | <a href="#kpcp_features"><?php esc_html_e('FEATURES', 'the-cache-purger'); ?></a> | <a href="#kpcp_settings"><?php esc_html_e('SETTINGS', 'the-cache-purger'); ?></a> | <a href="#kpcp_api_settings"><?php esc_html_e('API/SERVER SETTINGS', 'the-cache-purger'); ?></a> | <a href="#kpcp_cron_settings"><?php esc_html_e('CRON Action SETTINGS', 'the-cache-purger'); ?></a> | <a href="#kpcp_in_the_works"><?php esc_html_e('IN THE WORKS', 'the-cache-purger'); ?></a></p>
         <p><?php esc_html_e('This plugin attempts to purge all server-side caching methods', 'the-cache-purger'); ?>.</p>
         <p><?php esc_html_e('This includes the most common caching plugins, some hosting based caches, most server based caches, built-in Wordpress object caches, and even simple file based caches', 'the-cache-purger'); ?></p>
         <p><?php esc_html_e('Just configure what you want to purge on, and the plugin will take care of the rest', 'the-cache-purger'); ?>.</p>
-        <p><?php esc_html_e('We have also included a CLI cache purger.  Shell into your install and run the following command:', 'the-cache-purger'); ?> <code>wp the_cache purge</code>. <?php esc_html_e('The normal CLI flags apply, and if you are in a multisite, you must include the --url flag.', 'the-cache-purger'); ?></p>
+        <p><?php esc_html_e('To clear the selected cache groups manually, choose Cache Purger, then Purge the Cache in the admin toolbar.', 'the-cache-purger'); ?></p>
         <h2 id="kpcp_features"><?php esc_html_e('Features', 'the-cache-purger'); ?></h2>
-        <p class="kpcp_nav"><a href="#kpcp_top"><?php esc_html_e('TOP', 'the-cache-purger'); ?></a> | <a href="#kpcp_desc"><?php esc_html_e('DESCRIPTION', 'the-cache-purger'); ?></a> | <a href="#kpcp_features"><?php esc_html_e('FEATURES', 'the-cache-purger'); ?></a> | <a href="#kpcp_settings"><?php esc_html_e('SETTINGS', 'the-cache-purger'); ?></a> | <a href="#kpcp_api_settings"><?php esc_html_e('API/SERVER SETTINGS', 'the-cache-purger'); ?></a> | <a href="#kpcp_cron_settings"><?php esc_html_e('CRON Action SETTINGS', 'the-cache-purger'); ?></a> | <a href="#kpcp_cron_settings"><?php esc_html_e('CRON Action SETTINGS', 'the-cache-purger'); ?></a> | <a href="#kpcp_in_the_works"><?php esc_html_e('IN THE WORKS', 'the-cache-purger'); ?></a></p>
+        <p class="kpcp_nav"><a href="#kpcp_top"><?php esc_html_e('TOP', 'the-cache-purger'); ?></a> | <a href="#kpcp_desc"><?php esc_html_e('DESCRIPTION', 'the-cache-purger'); ?></a> | <a href="#kpcp_features"><?php esc_html_e('FEATURES', 'the-cache-purger'); ?></a> | <a href="#kpcp_settings"><?php esc_html_e('SETTINGS', 'the-cache-purger'); ?></a> | <a href="#kpcp_api_settings"><?php esc_html_e('API/SERVER SETTINGS', 'the-cache-purger'); ?></a> | <a href="#kpcp_cron_settings"><?php esc_html_e('CRON Action SETTINGS', 'the-cache-purger'); ?></a> | <a href="#kpcp_in_the_works"><?php esc_html_e('IN THE WORKS', 'the-cache-purger'); ?></a></p>
         <h3><?php esc_html_e('Built in automatic cache purging for the following caches', 'the-cache-purger'); ?></h3>
         <ul>
             <li><strong><?php esc_html_e('Plugins/Themes', 'the-cache-purger'); ?></strong>
@@ -49,18 +49,16 @@ defined('ABSPATH') || die('No direct script access allowed');
 
         <h3><?php esc_html_e('Purges are configurable in the settings, and include the following saves/updates/trashes:', 'the-cache-purger'); ?></h3>
         <ul>
-            <li><?php esc_html_e('Posts', 'the-cache-purger'); ?>, <?php esc_html_e('Pages', 'the-cache-purger'); ?>, <?php esc_html_e('Custom Post Types', 'the-cache-purger'); ?>, <?php esc_html_e('Categories', 'the-cache-purger'); ?>, <?php esc_html_e('Taxonomies', 'the-cache-purger'); ?>, <?php esc_html_e('Widgets', 'the-cache-purger'); ?>, <?php esc_html_e('Menus', 'the-cache-purger'); ?>, <?php esc_html_e('Plugins', 'the-cache-purger'); ?>, <?php esc_html_e('Updates', 'the-cache-purger'); ?>, <?php esc_html_e('Settings & Options', 'the-cache-purger'); ?>, <?php esc_html_e('GravityForms', 'the-cache-purger'); ?> (<em><?php esc_html_e('if installed and activated', 'the-cache-purger'); ?></em>), <?php esc_html_e('Advanced Custom Fields', 'the-cache-purger'); ?> (<em><?php esc_html_e('if installed and activated', 'the-cache-purger'); ?></em>), <?php esc_html_e('WooCommerce Settings', 'the-cache-purger'); ?> (<em><?php esc_html_e('if installed and activated', 'the-cache-purger'); ?></em>)</li>
+            <li><?php esc_html_e('Posts', 'the-cache-purger'); ?>, <?php esc_html_e('Pages', 'the-cache-purger'); ?>, <?php esc_html_e('Custom Post Types', 'the-cache-purger'); ?>, <?php esc_html_e('Categories', 'the-cache-purger'); ?>, <?php esc_html_e('Taxonomies', 'the-cache-purger'); ?>, <?php esc_html_e('Widgets', 'the-cache-purger'); ?>, <?php esc_html_e('Menus', 'the-cache-purger'); ?>, <?php esc_html_e('Plugins', 'the-cache-purger'); ?>, <?php esc_html_e('Core, plugin, theme, and WordPress database updates', 'the-cache-purger'); ?>, <?php esc_html_e('Settings & Options', 'the-cache-purger'); ?>, <?php esc_html_e('GravityForms', 'the-cache-purger'); ?> (<em><?php esc_html_e('if installed and activated', 'the-cache-purger'); ?></em>), <?php esc_html_e('Advanced Custom Fields', 'the-cache-purger'); ?> (<em><?php esc_html_e('if installed and activated', 'the-cache-purger'); ?></em>), <?php esc_html_e('WooCommerce Settings', 'the-cache-purger'); ?> (<em><?php esc_html_e('if installed and activated', 'the-cache-purger'); ?></em>)</li>
         </ul>
         <h2 id="kpcp_settings"><?php esc_html_e('Settings', 'the-cache-purger'); ?></h2>
-        <p class="kpcp_nav"><a href="#kpcp_top"><?php esc_html_e('TOP', 'the-cache-purger'); ?></a> | <a href="#kpcp_desc"><?php esc_html_e('DESCRIPTION', 'the-cache-purger'); ?></a> | <a href="#kpcp_features"><?php esc_html_e('FEATURES', 'the-cache-purger'); ?></a> | <a href="#kpcp_settings"><?php esc_html_e('SETTINGS', 'the-cache-purger'); ?></a> | <a href="#kpcp_api_settings"><?php esc_html_e('API/SERVER SETTINGS', 'the-cache-purger'); ?></a> | <a href="#kpcp_cron_settings"><?php esc_html_e('CRON Action SETTINGS', 'the-cache-purger'); ?></a> | <a href="#kpcp_cron_settings"><?php esc_html_e('CRON Action SETTINGS', 'the-cache-purger'); ?></a> | <a href="#kpcp_in_the_works"><?php esc_html_e('IN THE WORKS', 'the-cache-purger'); ?></a></p>
+        <p class="kpcp_nav"><a href="#kpcp_top"><?php esc_html_e('TOP', 'the-cache-purger'); ?></a> | <a href="#kpcp_desc"><?php esc_html_e('DESCRIPTION', 'the-cache-purger'); ?></a> | <a href="#kpcp_features"><?php esc_html_e('FEATURES', 'the-cache-purger'); ?></a> | <a href="#kpcp_settings"><?php esc_html_e('SETTINGS', 'the-cache-purger'); ?></a> | <a href="#kpcp_api_settings"><?php esc_html_e('API/SERVER SETTINGS', 'the-cache-purger'); ?></a> | <a href="#kpcp_cron_settings"><?php esc_html_e('CRON Action SETTINGS', 'the-cache-purger'); ?></a> | <a href="#kpcp_in_the_works"><?php esc_html_e('IN THE WORKS', 'the-cache-purger'); ?></a></p>
         <ul>
             <li>
                 <strong><?php esc_html_e('Log Purge Actions?', 'the-cache-purger'); ?></strong>
                 <ul>
                     <li><?php esc_html_e('Option(s) Name:', 'the-cache-purger'); ?> <code>should_log</code></li>
-                    <li><?php esc_html_e('Do you want to log purge actions?  The log file will be located here:', 'the-cache-purger'); ?> <code><?php
-                                                                                                                                                    esc_html_e(ABSPATH . 'wp-content/purge.log', 'the-cache-purger'); // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText 
-                                                                                                                                                    ?></code></li>
+                    <li><?php esc_html_e('Enable logging to view or clear the log in the Purge Log tab. The log has a site-specific filename in the the-cache-purger subdirectory of your WordPress uploads directory.', 'the-cache-purger'); ?></li>
                 </ul>
             </li>
             <li>
@@ -80,7 +78,7 @@ defined('ABSPATH') || die('No direct script access allowed');
             <li>
                 <strong><?php esc_html_e('Ignored Posts', 'the-cache-purger'); ?></strong>
                 <ul>
-                    <li><?php esc_html_e('Option(s) Name:', 'the-cache-purger'); ?> <code>on_postesc_html_exclude</code></li>
+                    <li><?php esc_html_e('Option(s) Name:', 'the-cache-purger'); ?> <code>on_post_exclude</code></li>
                     <li><?php esc_html_e('Select the posts you wish to ignore from the cache purge actions.', 'the-cache-purger'); ?></li>
                 </ul>
             </li>
@@ -94,7 +92,7 @@ defined('ABSPATH') || die('No direct script access allowed');
             <li>
                 <strong><?php esc_html_e('Ignored Pages', 'the-cache-purger'); ?></strong>
                 <ul>
-                    <li><?php esc_html_e('Option(s) Name:', 'the-cache-purger'); ?> <code>on_pageesc_html_exclude</code></li>
+                    <li><?php esc_html_e('Option(s) Name:', 'the-cache-purger'); ?> <code>on_page_exclude</code></li>
                     <li><?php esc_html_e('Select the pages you wish to ignore from the cache purge actions.', 'the-cache-purger'); ?></li>
                 </ul>
             </li>
@@ -108,7 +106,7 @@ defined('ABSPATH') || die('No direct script access allowed');
             <li>
                 <strong><?php esc_html_e('Ignore CPT', 'the-cache-purger'); ?></strong>
                 <ul>
-                    <li><?php esc_html_e('Option(s) Name:', 'the-cache-purger'); ?> <code>on_cptesc_html_exclude</code></li>
+                    <li><?php esc_html_e('Option(s) Name:', 'the-cache-purger'); ?> <code>on_cpt_exclude</code></li>
                     <li><?php esc_html_e('Select the custom post types you wish to ignore from the cache purge actions.', 'the-cache-purger'); ?></li>
                 </ul>
             </li>
@@ -151,7 +149,7 @@ defined('ABSPATH') || die('No direct script access allowed');
             <li>
                 <strong><?php esc_html_e('Ignore Forms', 'the-cache-purger'); ?></strong>
                 <ul>
-                    <li><?php esc_html_e('Option(s) Name:', 'the-cache-purger'); ?> <code>on_formesc_html_exclude</code></li>
+                    <li><?php esc_html_e('Option(s) Name:', 'the-cache-purger'); ?> <code>on_form_exclude</code></li>
                     <li><?php esc_html_e('Select the forms you wish to ignore from the cache purge actions.', 'the-cache-purger'); ?></li>
                     <li><em><?php esc_html_e('This option is only available if you have GravityForms installed and active on your site.', 'the-cache-purger'); ?></em></li>
                 </ul>
@@ -167,14 +165,14 @@ defined('ABSPATH') || die('No direct script access allowed');
             <li>
                 <strong><?php esc_html_e('Ignore Field Group', 'the-cache-purger'); ?></strong>
                 <ul>
-                    <li><?php esc_html_e('Option(s) Name:', 'the-cache-purger'); ?> <code>on_acfesc_html_exclude</code></li>
+                    <li><?php esc_html_e('Option(s) Name:', 'the-cache-purger'); ?> <code>on_acf_exclude</code></li>
                     <li><?php esc_html_e('Select the field groups you wish to ignore from the cache purge actions.', 'the-cache-purger'); ?></li>
                     <li><em><?php esc_html_e('This option is only available if you have Advanced Custom Fields installed and active on your site.', 'the-cache-purger'); ?></em></li>
                 </ul>
             </li>
         </ul>
         <h2 id="kpcp_api_settings"><?php esc_html_e('API/SERVER Settings', 'the-cache-purger'); ?></h2>
-        <p class="kpcp_nav"><a href="#kpcp_top"><?php esc_html_e('TOP', 'the-cache-purger'); ?></a> | <a href="#kpcp_desc"><?php esc_html_e('DESCRIPTION', 'the-cache-purger'); ?></a> | <a href="#kpcp_features"><?php esc_html_e('FEATURES', 'the-cache-purger'); ?></a> | <a href="#kpcp_settings"><?php esc_html_e('SETTINGS', 'the-cache-purger'); ?></a> | <a href="#kpcp_api_settings"><?php esc_html_e('API/SERVER SETTINGS', 'the-cache-purger'); ?></a> | <a href="#kpcp_cron_settings"><?php esc_html_e('CRON Action SETTINGS', 'the-cache-purger'); ?></a> | <a href="#kpcp_cron_settings"><?php esc_html_e('CRON Action SETTINGS', 'the-cache-purger'); ?></a> | <a href="#kpcp_in_the_works"><?php esc_html_e('IN THE WORKS', 'the-cache-purger'); ?></a></p>
+        <p class="kpcp_nav"><a href="#kpcp_top"><?php esc_html_e('TOP', 'the-cache-purger'); ?></a> | <a href="#kpcp_desc"><?php esc_html_e('DESCRIPTION', 'the-cache-purger'); ?></a> | <a href="#kpcp_features"><?php esc_html_e('FEATURES', 'the-cache-purger'); ?></a> | <a href="#kpcp_settings"><?php esc_html_e('SETTINGS', 'the-cache-purger'); ?></a> | <a href="#kpcp_api_settings"><?php esc_html_e('API/SERVER SETTINGS', 'the-cache-purger'); ?></a> | <a href="#kpcp_cron_settings"><?php esc_html_e('CRON Action SETTINGS', 'the-cache-purger'); ?></a> | <a href="#kpcp_in_the_works"><?php esc_html_e('IN THE WORKS', 'the-cache-purger'); ?></a></p>
         <ul>
             <li>
                 <strong><?php esc_html_e('Remote Redis Server', 'the-cache-purger'); ?></strong>
@@ -275,7 +273,7 @@ defined('ABSPATH') || die('No direct script access allowed');
 
         </ul>
         <h2 id="kpcp_cron_settings"><?php esc_html_e('CRON Action Settings', 'the-cache-purger'); ?></h2>
-        <p class="kpcp_nav"><a href="#kpcp_top"><?php esc_html_e('TOP', 'the-cache-purger'); ?></a> | <a href="#kpcp_desc"><?php esc_html_e('DESCRIPTION', 'the-cache-purger'); ?></a> | <a href="#kpcp_features"><?php esc_html_e('FEATURES', 'the-cache-purger'); ?></a> | <a href="#kpcp_settings"><?php esc_html_e('SETTINGS', 'the-cache-purger'); ?></a> | <a href="#kpcp_api_settings"><?php esc_html_e('API/SERVER SETTINGS', 'the-cache-purger'); ?></a> | <a href="#kpcp_cron_settings"><?php esc_html_e('CRON Action SETTINGS', 'the-cache-purger'); ?></a> | <a href="#kpcp_cron_settings"><?php esc_html_e('CRON Action SETTINGS', 'the-cache-purger'); ?></a> | <a href="#kpcp_in_the_works"><?php esc_html_e('IN THE WORKS', 'the-cache-purger'); ?></a></p>
+        <p class="kpcp_nav"><a href="#kpcp_top"><?php esc_html_e('TOP', 'the-cache-purger'); ?></a> | <a href="#kpcp_desc"><?php esc_html_e('DESCRIPTION', 'the-cache-purger'); ?></a> | <a href="#kpcp_features"><?php esc_html_e('FEATURES', 'the-cache-purger'); ?></a> | <a href="#kpcp_settings"><?php esc_html_e('SETTINGS', 'the-cache-purger'); ?></a> | <a href="#kpcp_api_settings"><?php esc_html_e('API/SERVER SETTINGS', 'the-cache-purger'); ?></a> | <a href="#kpcp_cron_settings"><?php esc_html_e('CRON Action SETTINGS', 'the-cache-purger'); ?></a> | <a href="#kpcp_in_the_works"><?php esc_html_e('IN THE WORKS', 'the-cache-purger'); ?></a></p>
         <ul>
             <li>
                 <strong><?php esc_html_e('Allow Scheduled Purges?', 'the-cache-purger'); ?></strong>
@@ -292,8 +290,9 @@ defined('ABSPATH') || die('No direct script access allowed');
                 </ul>
             </li>
         </ul>
+        <p><?php esc_html_e('Use CRON Settings to schedule cache purges and log clearing. Each has its own toggle and schedule.', 'the-cache-purger'); ?></p>
         <h2 id="kpcp_in_the_works"><?php esc_html_e('In The Works', 'the-cache-purger'); ?></h2>
-        <p class="kpcp_nav"><a href="#kpcp_top"><?php esc_html_e('TOP', 'the-cache-purger'); ?></a> | <a href="#kpcp_desc"><?php esc_html_e('DESCRIPTION', 'the-cache-purger'); ?></a> | <a href="#kpcp_features"><?php esc_html_e('FEATURES', 'the-cache-purger'); ?></a> | <a href="#kpcp_settings"><?php esc_html_e('SETTINGS', 'the-cache-purger'); ?></a> | <a href="#kpcp_api_settings"><?php esc_html_e('API/SERVER SETTINGS', 'the-cache-purger'); ?></a> | <a href="#kpcp_cron_settings"><?php esc_html_e('CRON Action SETTINGS', 'the-cache-purger'); ?></a> | <a href="#kpcp_cron_settings"><?php esc_html_e('CRON Action SETTINGS', 'the-cache-purger'); ?></a> | <a href="#kpcp_in_the_works"><?php esc_html_e('IN THE WORKS', 'the-cache-purger'); ?></a></p>
+        <p class="kpcp_nav"><a href="#kpcp_top"><?php esc_html_e('TOP', 'the-cache-purger'); ?></a> | <a href="#kpcp_desc"><?php esc_html_e('DESCRIPTION', 'the-cache-purger'); ?></a> | <a href="#kpcp_features"><?php esc_html_e('FEATURES', 'the-cache-purger'); ?></a> | <a href="#kpcp_settings"><?php esc_html_e('SETTINGS', 'the-cache-purger'); ?></a> | <a href="#kpcp_api_settings"><?php esc_html_e('API/SERVER SETTINGS', 'the-cache-purger'); ?></a> | <a href="#kpcp_cron_settings"><?php esc_html_e('CRON Action SETTINGS', 'the-cache-purger'); ?></a> | <a href="#kpcp_in_the_works"><?php esc_html_e('IN THE WORKS', 'the-cache-purger'); ?></a></p>
         <ul>
             <li><?php esc_html_e('WooCommerce Product Updates (<em>and exclusions</em>)', 'the-cache-purger'); ?></li>
             <li><?php esc_html_e('WooCommerce Order Updates', 'the-cache-purger'); ?></li>

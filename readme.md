@@ -83,7 +83,7 @@ Cache purging is configurable and triggers on the following actions:
 - **Content Updates**: Posts, Pages, Custom Post Types
 - **Taxonomy Changes**: Categories, Tags, Custom Taxonomies  
 - **Site Structure**: Widgets, Menus
-- **System Changes**: Plugin updates, Settings & Options changes
+- **System Changes**: Core, plugin, and theme updates, WordPress database upgrades, and plugin activation or deactivation
 - **Plugin Integration**: 
   - Gravity Forms (if installed)
   - Advanced Custom Fields (if installed) 
@@ -92,7 +92,6 @@ Cache purging is configurable and triggers on the following actions:
 ### Additional Features
 
 - **Manual Purging**: Clear caches on-demand from the admin interface
-- **WP-CLI Support**: Clear caches via command line interface
 - **Background Processing**: Uses WooCommerce Action Scheduler for efficient processing
 - **Logging**: Optional logging of purge activities with cron-based log clearing
 - **Selective Purging**: Choose which types of caches to purge
@@ -121,19 +120,19 @@ Cache purging is configurable and triggers on the following actions:
 
 After activation, configure the plugin through the WordPress admin:
 
-1. Navigate to the plugin settings page
+1. Open **Cache Purger** in the WordPress admin menu
 2. **General Settings**: Configure which events trigger cache purging
 3. **Cache Types**: Select which caching systems to purge
 4. **API Settings**: Configure credentials for CDN and remote cache services
 5. **Logging**: Enable/disable activity logging
-6. **Manual Purge**: Use the master purge button for immediate cache clearing
+6. **Manual Purge**: Use **Cache Purger > Purge the Cache** in the admin toolbar
 
 ### API Configuration
 
 For services requiring API credentials:
-- **Cloudflare**: Enter your API key and zone information
+- **Cloudflare**: Enter your API token and zone ID
 - **Sucuri**: Provide API credentials 
-- **Fastly CDN**: Configure API key and service ID
+- **Fastly CDN**: Configure the API token and service ID
 - **Redis**: Set database ID, authentication, and key prefix
 - **Remote Memcache/Memcached**: Configure connection details
 
@@ -144,31 +143,17 @@ Once configured, the plugin automatically purges relevant caches when:
 - You publish or update posts/pages
 - You modify widgets or menus
 - You change plugin settings
-- Supported plugins (Gravity Forms, ACF, WooCommerce) are updated
+- You save or trash a Gravity Forms form or ACF field group, or save WooCommerce settings
 
 ### Manual Purging
-- Use the **Master Purge** button in the plugin settings
-- Purge individual cache types as needed
-- Monitor purge activity through the logging interface
-
-### WP-CLI Usage
-Clear all caches via command line:
-
-```bash
-wp the_cache purge
-```
-
-**Additional CLI Options:**
-- For root users: `wp the_cache purge --allow-root`
-- For multisite networks: `wp the_cache purge --url=https://yoursite.com`
-
-*Note: CLI functionality was removed in version 2.1.36 but may be reinstated in future versions.*
+- Choose **Cache Purger > Purge the Cache** in the admin toolbar to clear the selected cache groups.
+- Enable **Log Purge Actions?** in Settings to view purge activity in **Purge Log**. Configure scheduled purges and log clearing under **CRON Settings**.
 
 ## Requirements
 
-- **WordPress**: 5.6 or higher
-- **PHP**: 8.1 or higher (8.4 compatible)
-- **WordPress Version Tested**: Up to 6.9
+- **WordPress**: 6.2 or higher
+- **PHP**: 8.2 or higher
+- **WordPress Version Tested**: Up to 7.1
 
 ## Frequently Asked Questions
 
@@ -185,15 +170,12 @@ Yes! The plugin includes settings to select which types of caches should be purg
 The plugin uses WooCommerce's Action Scheduler to handle purging in the background, minimizing impact on your site's performance. Long-running purge operations are handled via WordPress cron jobs.
 
 ### Does it support multisite?
-Yes, the plugin is compatible with WordPress multisite installations.
+Activate the plugin separately on each subsite you want to manage.
 
 ## Important Notes
 
 ### NitroPack Integration
 NitroPack has its own methodology for clearing and managing most server-based caches. As a result, we cannot log items that NitroPack removes, overwrites, manages, or flushes during its purge processes.
-
-### PHP Dynamic Properties Notice
-The Fastly CDN integration may generate PHP 8 notices about Dynamic Properties. This is a known issue with the Fastly library that will be resolved when Fastly updates their code.
 
 ### Performance Considerations
 - Long purge operations are moved to background processing to avoid admin interface slowdowns
@@ -202,7 +184,9 @@ The Fastly CDN integration may generate PHP 8 notices about Dynamic Properties. 
 
 ## Changelog Highlights
 
-### Version 2.1.36 (Latest)
+See the [full changelog](source/readme.txt#changelog) in the WordPress.org readme.
+
+### Version 2.1.36
 - ⬆️ PHP 8.1 minimum requirement
 - 🔄 Updated vendor libraries
 - ➖ Removed CLI clearing functionality
@@ -265,7 +249,7 @@ For complex configurations or professional assistance, contact the developer at:
 
 ## Contributing
 
-The Cache Purger is open source software. Contributions are welcome!
+See the [contribution guide](CONTRIBUTING.md) for setup and pull requests. Report security issues privately using the [security policy](SECURITY.md).
 
 - **Browse the code**: [Plugin Trac](https://plugins.trac.wordpress.org/browser/the-cache-purger/)
 - **SVN Repository**: [The Cache Purger SVN](https://plugins.svn.wordpress.org/the-cache-purger/)
