@@ -1,6 +1,6 @@
 {
   "name": "the-cache-purger",
-  "version": "2.3.39",
+  "version": "2.3.67",
   "private": true,
   "type": "commonjs",
   "scripts": {

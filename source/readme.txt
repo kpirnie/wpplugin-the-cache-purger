@@ -2,10 +2,10 @@
 Contributors: kevp75
 Donate link: https://paypal.me/kevinpirnie
 Tags: cache, cache purging, purge cache, caching, performance
-Requires at least: 6.2
-Tested up to: 7.1
+Requires at least: 6.9
+Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 2.3.40
+Stable tag: 2.3.67
 License: MIT
 License URI: https://opensource.org/license/mit
 
@@ -134,6 +134,39 @@ The plugin stores logs in a private site-specific directory under the system tem
 5. The Purge Log — Live log viewer with manual clear button
 
 == Changelog ==
+
+= 2.3.67 =
+* Fix: Purge caches after WordPress database upgrades.
+* Security: Display purge logs as escaped text to prevent PHP execution.
+* Security: Move purge logs outside the web root and migrate existing logs to private storage.
+* Security: Limit file purges to the WordPress cache directory and skip symbolic links to prevent deletion of WP Super Cache plugin files.
+* Security: Verify TLS and disable redirects for PageSpeed and Varnish purge requests. Sites behind Cloudflare can configure a direct origin hostname.
+* Update: Correct the Composer support and issue URLs.
+* Update: Adopt the MIT license and add GitHub contribution, security, funding, issue, and pull request templates.
+* Docs: Update both readmes and the in-plugin documentation. Remove instructions for the retired WP-CLI command.
+
+= 2.3.59 =
+* Fix: Stop the file purge from deleting the WP Super Cache plugin directory
+* Fix: redis connect/auth/select and catch throwables in the redis purge
+* Fix: the pagespeed header detection so the purge actually runs
+* Fix: Send the varnish purge Host header using the correct HTTP API key
+* Fix: Guard the nginx cache globs against a false return
+* Fix: Keep the php cache slug list intact across multiple purges in one request
+* Fix: Render the activation and notice markup and correct the PHP version checks
+* Fix: Clean up all options, transients, scheduled actions, and logs on uninstall
+* Fix: Prefix the purge flag transient and clear it once the long purge finishes
+* Fix: Unschedule the recurring purges when their settings are turned off
+* Fix: Respect the logging setting when writing the exceptions log
+* Fix: Gate the admin bar log purge node to manage_options
+* Fix: Correct the mangled exclude option names in the documentation
+* Fix: Prepare the transient purge query
+* Fix: Purge site transients alongside the standard ones
+* Fix: Silence the nonce sniff on the read-only submenu highlighting
+* Fix: Document why ssl verification is disabled on origin IP purges
+* Fix: Tighten header guards, redis scan iterator, and opcache invalidation
+* Fix: Guard the divi cache glob against a false return
+* Fix: Catch throwables from the fastly purge
+* Update: Fastly module
 
 = 2.3.40 =
 * Fix version tested bump back to 7.1
