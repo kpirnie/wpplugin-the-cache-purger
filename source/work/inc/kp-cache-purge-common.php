@@ -808,7 +808,7 @@ if (! class_exists('KP_Cache_Purge_Common')) {
                 'acf' => array('acf/update_field_group', 'acf/trash_field_group'),
                 'settings' => array('woocommerce_settings_saved', 'pre_set_transient_settings_errors', 'update_option_kpcp_settings'), // no matter what, we'll purge on this
                 'plugin' => array('activated_plugin', 'deactivated_plugin'), // no matter what, we'll purge on this
-                'updates' => array('upgrader_process_complete', '_core_updated_successfully'), // no matter what, we'll purge on this
+                'updates' => array('upgrader_process_complete', '_core_updated_successfully', 'after_db_upgrade'), // no matter what, we'll purge on this
             );
         }
 
