@@ -188,41 +188,6 @@ NitroPack has its own methodology for clearing and managing most server-based ca
 - Cron-based scheduling prevents performance issues during high-traffic periods
 - Logging can be disabled to improve performance if detailed purge tracking isn't needed
 
-## Changelog Highlights
-
-See the [full changelog](source/readme.txt#changelog) in the WordPress.org readme.
-
-### Version 2.1.36
-- ⬆️ PHP 8.1 minimum requirement
-- 🔄 Updated vendor libraries
-- ➖ Removed CLI clearing functionality
-- 🏗️ Restructured common functionality for better performance
-- ➕ Added Redis prefix/key support
-- 🐛 Fixed Redis database flush issues
-
-### Version 2.1.01
-- ✅ WordPress Core 6.9 compatibility
-- ✅ PHP 8.4 compatibility verified
-- ➕ Added Redis database ID and authentication support
-- 🔄 Updated Fastly CDN and Action Scheduler libraries
-- ⚠️ Added notice for PHP 8.0 and lower versions
-
-### Version 2.0.11
-- ➕ Added SpinUpWP support
-- 🔄 Updated documentation and libraries
-- 🐛 Fixed Action Scheduler background job calls
-
-### Version 1.9.89
-- ➕ Added Fastly CDN purge support
-- 🔄 Replaced WordPress cron with WooCommerce Action Scheduler
-- ➕ Added new hooks: `tcp_cron_cache_purge`, `tcp_cron_log_purge`, `tcp_long_cache_purge`
-
-### Version 1.9.27
-- ➕ Added Flying Press plugin support
-- ➕ New setting for selecting cache types to purge
-
-For complete changelog, see the plugin's WordPress.org page.
-
 ## Hooks & Filters
 
 The plugin provides numerous action hooks for developers:
@@ -251,7 +216,7 @@ The plugin provides numerous action hooks for developers:
 For general support questions, please visit the [WordPress.org plugin support forum](https://wordpress.org/support/plugin/the-cache-purger/).
 
 ### Professional Support  
-For complex configurations or professional assistance, contact the developer at: https://kevp.us/contact
+For complex configurations or professional assistance, contact the developer at: https://kevinpirnie.com/about-kevin-pirnie/lets-talk/
 
 ## Contributing
 
