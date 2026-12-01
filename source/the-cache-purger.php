@@ -11,8 +11,8 @@ Version:        2.3.40
 Requires PHP:   8.2
 Author:         Kevin C Pirnie
 Text Domain:    the-cache-purger
-License:        GPLv3
-License URI:    https://www.gnu.org/licenses/gpl-3.0.html
+License:        MIT
+License URI:    https://opensource.org/license/mit
 */
 
 // setup the full page to this plugin

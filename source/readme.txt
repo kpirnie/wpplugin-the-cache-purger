@@ -6,8 +6,8 @@ Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 8.2
 Stable tag: 2.3.40
-License: GPLv3
-License URI: https://www.gnu.org/licenses/gpl-3.0.html
+License: MIT
+License URI: https://opensource.org/license/mit
 
 Automatically purge every server-side cache on your WordPress site — plugins, hosting environments, PHP, memory stores, and CDNs — all from one place.
 

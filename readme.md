@@ -2,7 +2,7 @@
 
 [![Last Commit](https://img.shields.io/github/last-commit/kpirnie/wpplugin-the-cache-purger?style=for-the-badge&labelColor=000)](https://github.com/kpirnie/wpplugin-the-cache-purger/commits/main)
 [![GitHub Issues](https://img.shields.io/github/issues/kpirnie/wpplugin-the-cache-purger?style=for-the-badge&logo=github&color=006400&logoColor=white&labelColor=000)](https://github.com/kpirnie/wpplugin-the-cache-purger/issues)
-[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-orange.svg?style=for-the-badge&logo=gnu&logoColor=white&labelColor=000)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-orange.svg?style=for-the-badge&labelColor=000)](LICENSE)
 
 [![PHP](https://img.shields.io/badge/Up%20To-php8.5-777BB4?logo=php&logoColor=white&style=for-the-badge&labelColor=000)](https://php.net)
 [![WordPress](https://img.shields.io/badge/Min.%20WP-6.0-3858e9?logo=wordpress&logoColor=white&style=for-the-badge&labelColor=000)](https://php.net)
@@ -276,7 +276,7 @@ Help translate the plugin into your language at [WordPress Translate](https://tr
 
 ## License
 
-This plugin is licensed under the GPL v2 or later.
+This plugin is licensed under the [MIT License](LICENSE).
 
 ---
 
